@@ -33,6 +33,10 @@ export const metadata: Metadata = {
   },
   description:
     "Established in 1998 in Multan, Pakistan. SKS specialises in oilseed meals and vegetable oils, serving Pakistan's poultry and edible oil industries.",
+  icons: {
+    icon: "/Corps-Website/logo.png",
+    apple: "/Corps-Website/logo.png",
+  },
 };
 
 type LayoutProps<T extends string> = {
