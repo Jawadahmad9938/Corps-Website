@@ -9,6 +9,13 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
 
   /*
+   * basePath is required when the site is served from a sub-path on GitHub Pages
+   * (e.g. https://jawadahmad9938.github.io/Corps-Website/)
+   */
+  basePath: "/Corps-Website",
+  assetPrefix: "/Corps-Website",
+
+  /*
    * Disable Next.js image optimisation server (not available on static hosts).
    * Images are served as-is from the `public/` directory.
    */
