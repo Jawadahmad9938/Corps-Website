@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { motion, useScroll, useTransform, AnimatePresence } from "motion/react";
 import { cn } from "@/lib/utils";
+import { img } from "@/lib/image-path";
 
 /* ─────────────────────────────────────────────────────────────
    EASING — crisp cubic-bezier used throughout
@@ -17,25 +18,25 @@ const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 ───────────────────────────────────────────────────────────── */
 const SLIDES = [
   {
-    src: "/javier-garcia-chavez-cC0ols4vdh8-unsplash.jpg",
+    src: img("/javier-garcia-chavez-cC0ols4vdh8-unsplash.jpg"),
     alt: "Oilseeds on a surface",
     from: { x: "0%",    y: "0%",    scale: 1.0  },
     to:   { x: "-2.5%", y: "-2%",   scale: 1.08 },
   },
   {
-    src: "/donnie-rosie-_G_NeCgniUg-unsplash.jpg",
+    src: img("/donnie-rosie-_G_NeCgniUg-unsplash.jpg"),
     alt: "Agricultural field",
     from: { x: "0%",    y: "0%",    scale: 1.08 },
     to:   { x: "2.5%",  y: "-1.5%", scale: 1.0  },
   },
   {
-    src: "/kelly-sikkema-yntEERed0SY-unsplash.jpg",
+    src: img("/kelly-sikkema-yntEERed0SY-unsplash.jpg"),
     alt: "Commodity trade",
     from: { x: "-2%",   y: "0%",    scale: 1.06 },
     to:   { x: "1.5%",  y: "-2%",   scale: 1.0  },
   },
   {
-    src: "/360floralflaves-HxAXkgrnsyw-unsplash.jpg",
+    src: img("/360floralflaves-HxAXkgrnsyw-unsplash.jpg"),
     alt: "Vegetable oils",
     from: { x: "2%",    y: "-1%",   scale: 1.0  },
     to:   { x: "-1.5%", y: "1.5%",  scale: 1.08 },

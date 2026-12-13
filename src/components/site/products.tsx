@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, Wheat, Droplets } from "lucide-react";
 import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
+import { img } from "@/lib/image-path";
 
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
@@ -55,17 +56,17 @@ const industries = [
   {
     title: "Poultry Feed Mills",
     text: "Supplying essential raw materials for commercial feed manufacturing.",
-    image: "/daniela-paola-alchapar-AlqMN9ub3Aw-unsplash.jpg",
+    image: img("/daniela-paola-alchapar-AlqMN9ub3Aw-unsplash.jpg"),
   },
   {
     title: "Poultry Farms",
     text: "Catering to the feed ingredient requirements of commercial poultry farming operations.",
-    image: "/pranav-gavali-4KnaYSLHnAI-unsplash.jpg",
+    image: img("/pranav-gavali-4KnaYSLHnAI-unsplash.jpg"),
   },
   {
     title: "Edible Oil Refineries",
     text: "Supplying vegetable oils for further refining and processing.",
-    image: "/sourajit-karmakar-Hsq6wrLWmvA-unsplash.jpg",
+    image: img("/sourajit-karmakar-Hsq6wrLWmvA-unsplash.jpg"),
   },
 ];
 
@@ -128,7 +129,7 @@ export function Products() {
               <FadeUp delay={0.3} className="mb-6">
                 <div className="relative overflow-hidden rounded-xl aspect-[16/7] border border-[#18382C]/[0.08]">
                   <Image
-                    src="/kelly-sikkema-bSdOcb6ptck-unsplash.jpg"
+                    src={img("/kelly-sikkema-bSdOcb6ptck-unsplash.jpg")}
                     alt="Oilseed meals"
                     fill
                     className="object-cover transition-transform duration-700 hover:scale-105"
@@ -200,7 +201,7 @@ export function Products() {
               <FadeUp delay={0.32} className="mb-6">
                 <div className="relative overflow-hidden rounded-xl aspect-[4/3] border border-[#18382C]/[0.08]">
                   <Image
-                    src="/360floralflaves-HxAXkgrnsyw-unsplash.jpg"
+                    src={img("/360floralflaves-HxAXkgrnsyw-unsplash.jpg")}
                     alt="Vegetable oils"
                     fill
                     className="object-cover transition-transform duration-700 hover:scale-105"

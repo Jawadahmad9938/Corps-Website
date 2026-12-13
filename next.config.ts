@@ -16,6 +16,14 @@ const nextConfig: NextConfig = {
   assetPrefix: "/Corps-Website",
 
   /*
+   * Expose the basePath to client components via an env var so image paths
+   * can be prefixed correctly with unoptimized: true.
+   */
+  env: {
+    NEXT_PUBLIC_BASE_PATH: "/Corps-Website",
+  },
+
+  /*
    * Disable Next.js image optimisation server (not available on static hosts).
    * Images are served as-is from the `public/` directory.
    */

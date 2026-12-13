@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
+import { img } from "@/lib/image-path";
 
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
@@ -55,7 +56,7 @@ export function WhoWeAre() {
             <div className="relative overflow-hidden rounded-2xl aspect-[4/3]">
               <motion.div className="absolute inset-0 scale-110" style={{ y: imgY }}>
                 <Image
-                  src="/donnie-rosie-_G_NeCgniUg-unsplash.jpg"
+                  src={img("/donnie-rosie-_G_NeCgniUg-unsplash.jpg")}
                   alt="Agricultural commodities"
                   fill
                   className="object-cover"

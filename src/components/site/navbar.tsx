@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Menu, X, ArrowUpRight, Phone, MapPin } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { img } from "@/lib/image-path";
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "motion/react";
 
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
@@ -113,7 +114,7 @@ export function Navbar() {
               className="group relative z-10 flex-shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C19B50] focus-visible:ring-offset-2 rounded-lg"
             >
               <Image
-                src="/logo.png"
+                src={img("/logo.png")}
                 alt="SKS – Sheikh Khalil & Sons"
                 width={96}
                 height={56}
@@ -275,7 +276,7 @@ export function Navbar() {
               {/* Panel header */}
               <div className="flex items-center justify-between px-5 pt-5 pb-4" style={{ borderBottom: "1px solid rgba(24,56,44,0.07)" }}>
                 <Image
-                  src="/logo.png"
+                  src={img("/logo.png")}
                   alt="SKS – Sheikh Khalil & Sons"
                   width={96}
                   height={56}

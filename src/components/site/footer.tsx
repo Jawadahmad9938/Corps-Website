@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { MapPin, Phone, ArrowUpRight } from "lucide-react";
+import { img } from "@/lib/image-path";
 
 const navLinks = [
   { href: "/",           label: "Home" },
@@ -52,7 +53,7 @@ export function Footer() {
           {/* Col 1: Brand */}
           <div>
             <Image
-              src="/logo.png"
+              src={img("/logo.png")}
               alt="SKS – Sheikh Khalil & Sons"
               width={96}
               height={56}
