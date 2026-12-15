@@ -116,8 +116,8 @@ export function Navbar() {
               <Image
                 src={img("/logo.png")}
                 alt="SKS – Sheikh Khalil & Sons"
-                width={96}
-                height={56}
+                width={120}
+                height={70}
                 priority
                 className="object-contain transition-transform duration-300 group-hover:scale-[1.03]"
               />
@@ -278,8 +278,8 @@ export function Navbar() {
                 <Image
                   src={img("/logo.png")}
                   alt="SKS – Sheikh Khalil & Sons"
-                  width={96}
-                  height={56}
+                  width={120}
+                  height={70}
                   className="object-contain"
                 />
                 {/* Close — min 44×44px */}
@@ -355,6 +355,15 @@ export function Navbar() {
                   >
                     <Phone className="w-3 h-3 text-[#C19B50]" />
                     061 6525951
+                  </a>
+                  <span className="text-[#D8DDD7]">·</span>
+                  <a
+                    href="tel:03008638822"
+                    className="flex items-center gap-1.5 text-[11px] font-mono text-[#5A6B62] hover:text-[#18382C] transition-[color] duration-150"
+                    style={{ fontVariantNumeric: "tabular-nums" }}
+                  >
+                    <Phone className="w-3 h-3 text-[#C19B50]" />
+                    0300 8638822
                   </a>
                   <span className="text-[#D8DDD7]">·</span>
                   <span className="flex items-center gap-1.5 text-[11px] font-mono text-[#5A6B62]">

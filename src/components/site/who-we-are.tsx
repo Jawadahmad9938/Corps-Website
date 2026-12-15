@@ -56,7 +56,7 @@ export function WhoWeAre() {
             <div className="relative overflow-hidden rounded-2xl aspect-[4/3]">
               <motion.div className="absolute inset-0 scale-110" style={{ y: imgY }}>
                 <Image
-                  src={img("/donnie-rosie-_G_NeCgniUg-unsplash.jpg")}
+                  src={img("/Commodity Storage.webp")}
                   alt="Agricultural commodities"
                   fill
                   className="object-cover"

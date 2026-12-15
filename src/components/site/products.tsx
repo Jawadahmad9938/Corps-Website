@@ -56,17 +56,17 @@ const industries = [
   {
     title: "Poultry Feed Mills",
     text: "Supplying essential raw materials for commercial feed manufacturing.",
-    image: img("/daniela-paola-alchapar-AlqMN9ub3Aw-unsplash.jpg"),
+    image: img("/Oilseed Meals.png"),
   },
   {
-    title: "Poultry Farms",
-    text: "Catering to the feed ingredient requirements of commercial poultry farming operations.",
-    image: img("/pranav-gavali-4KnaYSLHnAI-unsplash.jpg"),
+    title: "Commodity Storage",
+    text: "Secure bulk storage facilities ensuring product quality and availability throughout the year.",
+    image: img("/Commodity Storage.webp"),
   },
   {
-    title: "Edible Oil Refineries",
-    text: "Supplying vegetable oils for further refining and processing.",
-    image: img("/sourajit-karmakar-Hsq6wrLWmvA-unsplash.jpg"),
+    title: "Trading & Distribution",
+    text: "Nationwide distribution network connecting procurement sources to end buyers efficiently.",
+    image: img("/Trading and Distribution.webp"),
   },
 ];
 
@@ -129,7 +129,7 @@ export function Products() {
               <FadeUp delay={0.3} className="mb-6">
                 <div className="relative overflow-hidden rounded-xl aspect-[16/7] border border-[#18382C]/[0.08]">
                   <Image
-                    src={img("/kelly-sikkema-bSdOcb6ptck-unsplash.jpg")}
+                    src={img("/Oilseed Meals.png")}
                     alt="Oilseed meals"
                     fill
                     className="object-cover transition-transform duration-700 hover:scale-105"
@@ -201,8 +201,8 @@ export function Products() {
               <FadeUp delay={0.32} className="mb-6">
                 <div className="relative overflow-hidden rounded-xl aspect-[4/3] border border-[#18382C]/[0.08]">
                   <Image
-                    src={img("/360floralflaves-HxAXkgrnsyw-unsplash.jpg")}
-                    alt="Vegetable oils"
+                    src={img("/Trading and Distribution.webp")}
+                    alt="Vegetable oils trading and distribution"
                     fill
                     className="object-cover transition-transform duration-700 hover:scale-105"
                     sizes="(max-width: 1024px) 100vw, 40vw"

@@ -18,28 +18,22 @@ const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 ───────────────────────────────────────────────────────────── */
 const SLIDES = [
   {
-    src: img("/javier-garcia-chavez-cC0ols4vdh8-unsplash.jpg"),
-    alt: "Oilseeds on a surface",
+    src: img("/Oilseed Meals.png"),
+    alt: "Oilseed meals warehouse",
     from: { x: "0%",    y: "0%",    scale: 1.0  },
     to:   { x: "-2.5%", y: "-2%",   scale: 1.08 },
   },
   {
-    src: img("/donnie-rosie-_G_NeCgniUg-unsplash.jpg"),
-    alt: "Agricultural field",
+    src: img("/Commodity Storage.webp"),
+    alt: "Commodity storage facility",
     from: { x: "0%",    y: "0%",    scale: 1.08 },
     to:   { x: "2.5%",  y: "-1.5%", scale: 1.0  },
   },
   {
-    src: img("/kelly-sikkema-yntEERed0SY-unsplash.jpg"),
-    alt: "Commodity trade",
+    src: img("/Trading and Distribution.webp"),
+    alt: "Trading and distribution",
     from: { x: "-2%",   y: "0%",    scale: 1.06 },
     to:   { x: "1.5%",  y: "-2%",   scale: 1.0  },
-  },
-  {
-    src: img("/360floralflaves-HxAXkgrnsyw-unsplash.jpg"),
-    alt: "Vegetable oils",
-    from: { x: "2%",    y: "-1%",   scale: 1.0  },
-    to:   { x: "-1.5%", y: "1.5%",  scale: 1.08 },
   },
 ];
 
@@ -161,8 +155,8 @@ function TumblingLine({
 const stats = [
   { value: "1998",       label: "Year of Establishment" },
   { value: "2007",       label: "Industrial Expansion" },
-  { value: "Global",     label: "Oilseed Procurement" },
   { value: "Nationwide", label: "Trading Network" },
+  { value: "2027",       label: "Planned Feed Mill Operations" },
 ];
 
 /* ═════════════════════════════════════════════════════════════
@@ -246,32 +240,22 @@ export function Hero() {
             </span>
           </motion.div>
 
-          {/* Tumbling headline */}
+          {/* Tumbling headline — 3 lines */}
           <h1 className="font-display font-bold leading-[1.04] tracking-[-0.02em]">
             <TumblingLine
-              text="A Trusted"
+              text="A Trusted Name in"
               delay={0.22}
-              className="text-[#F7F5EF] text-[3rem] sm:text-[4rem] md:text-[5rem] xl:text-[5.5rem]"
+              className="text-[#F7F5EF] text-[2.4rem] sm:text-[3.2rem] md:text-[4rem] xl:text-[4.5rem]"
             />
             <TumblingLine
-              text="Name in"
+              text="Agricultural Commodity"
               delay={0.44}
-              className="text-[#F7F5EF] text-[3rem] sm:text-[4rem] md:text-[5rem] xl:text-[5.5rem]"
-            />
-            <TumblingLine
-              text="Agricultural"
-              delay={0.66}
-              className="text-[#C19B50] text-[3rem] sm:text-[4rem] md:text-[5rem] xl:text-[5.5rem]"
-            />
-            <TumblingLine
-              text="Commodity"
-              delay={0.86}
-              className="text-[#F7F5EF] text-[3rem] sm:text-[4rem] md:text-[5rem] xl:text-[5.5rem]"
+              className="text-[#C19B50] text-[2.4rem] sm:text-[3.2rem] md:text-[4rem] xl:text-[4.5rem]"
             />
             <TumblingLine
               text="Trading."
-              delay={1.04}
-              className="text-[#F7F5EF] text-[3rem] sm:text-[4rem] md:text-[5rem] xl:text-[5.5rem]"
+              delay={0.66}
+              className="text-[#F7F5EF] text-[2.4rem] sm:text-[3.2rem] md:text-[4rem] xl:text-[4.5rem]"
             />
           </h1>
 
@@ -279,7 +263,7 @@ export function Hero() {
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 1.3, ease: EASE }}
+            transition={{ duration: 0.6, delay: 0.9, ease: EASE }}
             className="mt-7 max-w-md text-[15px] md:text-[16.5px] leading-[1.75] text-[rgba(247,245,239,0.70)]"
           >
             Specialising in oilseed meals and vegetable oils, serving
@@ -290,7 +274,7 @@ export function Hero() {
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 1.46, ease: EASE }}
+            transition={{ duration: 0.6, delay: 1.05, ease: EASE }}
             className="mt-10 flex flex-col sm:flex-row items-start sm:items-center gap-3.5"
           >
             <Link
@@ -335,7 +319,7 @@ export function Hero() {
         <motion.div
           initial={{ opacity: 0, y: 32 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 1.65, ease: EASE }}
+          transition={{ duration: 0.7, delay: 1.25, ease: EASE }}
           className="mt-20 md:mt-28"
         >
           <div className="mb-7 h-px w-full bg-gradient-to-r from-[#C19B50]/50 via-[rgba(247,245,239,0.12)] to-transparent" />
@@ -345,7 +329,7 @@ export function Hero() {
                 key={stat.label}
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 1.75 + i * 0.06, duration: 0.4, ease: EASE }}
+                transition={{ delay: 1.35 + i * 0.06, duration: 0.4, ease: EASE }}
                 className={cn(
                   "relative",
                   i < stats.length - 1 && "md:border-r md:border-[rgba(255,255,255,0.08)]"

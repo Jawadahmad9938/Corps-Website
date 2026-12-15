@@ -19,7 +19,7 @@ const contactDetails = [
   {
     icon: Phone,
     label: "Telephone",
-    value: "061 6525951 / 0614230231",
+    value: "061 6525951 / 0614230231 / 0300 8638822",
   },
 ];
 
