@@ -22,8 +22,6 @@ const PILLARS = [
   },
 ];
 
-const TAGS = ["Oilseed Meals", "Vegetable Oils", "Nationwide Network", "Since 1998", "Multan, Pakistan"];
-
 function Up({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string }) {
   return (
     <motion.div
@@ -129,23 +127,39 @@ export function Quality() {
           ))}
         </div>
 
-        {/* Attribute chips */}
+        {/* Key stats — glassmorphic stat cards, not pill tags */}
         <Up delay={0.1}>
-          <div className="mt-8 flex flex-wrap gap-2">
-            {TAGS.map((tag) => (
-              <span
-                key={tag}
-                className="font-mono uppercase rounded-full px-3.5 py-1.5"
+          <div className="mt-10 grid grid-cols-2 md:grid-cols-4 gap-3">
+            {[
+              { value: "25+",         label: "Years Trading"      },
+              { value: "1998",        label: "Est. Multan, PK"    },
+              { value: "Nationwide",  label: "Distribution"       },
+              { value: "2 Industries",label: "Poultry & Edible Oil"},
+            ].map((s) => (
+              <div
+                key={s.label}
+                className="rounded-xl px-5 py-4 flex flex-col"
                 style={{
-                  fontSize: "10px",
-                  letterSpacing: "0.14em",
-                  color: "rgba(200,150,30,0.85)",
-                  border: "1px solid rgba(200,150,30,0.22)",
-                  background: "rgba(200,150,30,0.07)",
+                  background: "rgba(255,255,255,0.06)",
+                  backdropFilter: "blur(16px) saturate(1.4)",
+                  WebkitBackdropFilter: "blur(16px) saturate(1.4)",
+                  border: "1px solid rgba(255,255,255,0.1)",
+                  boxShadow: "inset 0 1px 0 rgba(255,255,255,0.08)",
                 }}
               >
-                {tag}
-              </span>
+                <span
+                  className="font-display font-bold text-white leading-none mb-1.5"
+                  style={{ fontSize: "clamp(1.1rem, 2.5vw, 1.4rem)", fontVariantNumeric: "tabular-nums" }}
+                >
+                  {s.value}
+                </span>
+                <span
+                  className="font-mono uppercase"
+                  style={{ fontSize: "9px", letterSpacing: "0.16em", color: "rgba(200,150,30,0.7)" }}
+                >
+                  {s.label}
+                </span>
+              </div>
             ))}
           </div>
         </Up>

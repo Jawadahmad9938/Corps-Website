@@ -118,7 +118,7 @@ export function Hero() {
 
       {/* ── Content ── */}
       <motion.div
-        className="relative z-30 mx-auto max-w-6xl px-5 sm:px-8 lg:px-10 flex flex-col min-h-screen justify-center pt-24 pb-16 md:pt-32 md:pb-24"
+        className="relative z-30 mx-auto max-w-6xl px-5 sm:px-8 lg:px-10 flex flex-col min-h-screen justify-center pt-28 pb-16 sm:pt-32 md:pt-36 md:pb-24"
         style={{ y: contentY }}
       >
         {/* Lot tag — trade-document identity */}

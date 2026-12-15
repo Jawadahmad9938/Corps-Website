@@ -68,8 +68,8 @@ export function Navbar() {
         <div className="mx-auto max-w-7xl px-4 pt-3.5">
           <motion.div
             className={cn(
-              "relative flex items-center justify-between gap-6",
-              "px-4 py-2.5 rounded-2xl",
+              "relative flex items-center justify-between gap-4 md:gap-6",
+              "px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-2xl",
               "transition-[background-color,border-color] duration-500"
             )}
             style={{
@@ -108,23 +108,46 @@ export function Navbar() {
               )}
             </AnimatePresence>
 
-            {/* Logo */}
+            {/* Logo — bare image, no glass box; reveal then soft float; drop-shadow on dark hero */}
             <Link
               href="/"
-              className="group relative z-10 flex-shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C19B50] focus-visible:ring-offset-2 rounded-lg"
+              className="group relative z-10 flex-shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8961E] focus-visible:ring-offset-2 rounded-lg block"
             >
-              <Image
-                src={img("/logo.png")}
-                alt="SKS – Sheikh Khalil & Sons"
-                width={120}
-                height={70}
-                priority
-                className="object-contain transition-transform duration-300 group-hover:scale-[1.03]"
-              />
+              <motion.div
+                initial={{ opacity: 0, y: 14, filter: "blur(6px)" }}
+                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                transition={{ duration: 0.65, delay: 0.06, ease: EASE }}
+                whileHover={{ scale: 1.045 }}
+                whileTap={{ scale: 0.97 }}
+              >
+                <motion.div
+                  animate={{ y: [0, -3, 0] }}
+                  transition={{
+                    duration: 4.2,
+                    delay: 0.75,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                  }}
+                >
+                  <Image
+                    src={img("/logo.png")}
+                    alt="SKS – Sheikh Khalil & Sons"
+                    width={188}
+                    height={110}
+                    priority
+                    className="object-contain block h-auto w-[min(42vw,168px)] sm:w-[156px] md:w-[172px] lg:w-[188px]"
+                    style={{
+                      filter: onDark
+                        ? "brightness(1.14) drop-shadow(0 4px 14px rgba(0,0,0,0.55)) drop-shadow(0 1px 3px rgba(0,0,0,0.35))"
+                        : "drop-shadow(0 2px 6px rgba(21,28,20,0.12))",
+                    }}
+                  />
+                </motion.div>
+              </motion.div>
             </Link>
 
-            {/* Desktop nav */}
-            <nav className="hidden md:flex items-center gap-0.5 relative z-10">
+            {/* Desktop nav — wider hit targets, clearer type */}
+            <nav className="hidden md:flex items-center gap-1 relative z-10">
               {navLinks.map((link, i) => (
                 <motion.div
                   key={link.href}
@@ -137,12 +160,12 @@ export function Navbar() {
                     onMouseEnter={() => setHovered(link.href)}
                     onMouseLeave={() => setHovered(null)}
                     className={cn(
-                      "relative block px-4 py-2 rounded-lg text-[13.5px] font-medium",
+                      "relative block px-5 py-2.5 rounded-xl text-[14.5px] font-semibold tracking-[-0.01em]",
                       "transition-[color] duration-150",
                       "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C19B50] focus-visible:ring-offset-1",
                       onDark
-                        ? "text-[rgba(240,234,216,0.82)] hover:text-[#F0EAD8]"
-                        : "text-[#3A3A3A] hover:text-[#1a2512]"
+                        ? "text-[rgba(240,234,216,0.88)] hover:text-[#F0EAD8]"
+                        : "text-[#2E342A] hover:text-[#1a2512]"
                     )}
                   >
                     <AnimatePresence>
@@ -150,8 +173,8 @@ export function Navbar() {
                         <motion.span
                           layoutId="nav-pill"
                           className={cn(
-                            "absolute inset-0 rounded-lg",
-                            onDark ? "bg-white/10" : "bg-[#1a2512]/[0.07]"
+                            "absolute inset-0 rounded-xl",
+                            onDark ? "bg-white/12" : "bg-[#1a2512]/[0.07]"
                           )}
                           initial={{ opacity: 0 }}
                           animate={{ opacity: 1 }}
@@ -188,9 +211,8 @@ export function Navbar() {
               <Link
                 href="#contact"
                 className={cn(
-                  "group relative inline-flex items-center gap-1.5 overflow-hidden",
-                  "rounded-xl px-5 py-2.5 text-[13px] font-semibold",
-                  /* GPU-only transitions */
+                  "group relative inline-flex items-center gap-2 overflow-hidden",
+                  "rounded-xl px-6 py-3 text-[14px] font-semibold tracking-[-0.01em]",
                   "transition-[transform,opacity,background-color,border-color] duration-[300ms]",
                   "active:scale-[0.98]",
                   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#C19B50]",
@@ -219,7 +241,7 @@ export function Navbar() {
               >
                 <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/15 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
                 <span className="relative z-10">Get in Touch</span>
-                <ArrowUpRight className="relative z-10 w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <ArrowUpRight className="relative z-10 w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Link>
             </div>
 
@@ -273,15 +295,24 @@ export function Navbar() {
                 boxShadow: "-8px 0 32px rgba(21,28,20,0.14)",
               }}
             >
-              {/* Panel header */}
+              {/* Panel header — same bare logo treatment */}
               <div className="flex items-center justify-between px-5 pt-5 pb-4" style={{ borderBottom: "1px solid rgba(21,28,20,0.07)" }}>
-                <Image
-                  src={img("/logo.png")}
-                  alt="SKS – Sheikh Khalil & Sons"
-                  width={120}
-                  height={70}
-                  className="object-contain"
-                />
+                <motion.div
+                  initial={{ opacity: 0, y: 10, filter: "blur(5px)" }}
+                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  transition={{ duration: 0.45, delay: 0.08, ease: EASE }}
+                >
+                  <Image
+                    src={img("/logo.png")}
+                    alt="SKS – Sheikh Khalil & Sons"
+                    width={156}
+                    height={90}
+                    className="object-contain block h-auto w-[148px]"
+                    style={{
+                      filter: "drop-shadow(0 2px 8px rgba(21,28,20,0.14))",
+                    }}
+                  />
+                </motion.div>
                 {/* Close — min 44×44px */}
                 <button
                   onClick={() => setMobileOpen(false)}

@@ -39,25 +39,19 @@ const OILS = [
   { name: "Sunflower Oil", spec: "Crude / Refined" },
 ];
 
-/* Industry cards */
+/* Industry cards — 2 only */
 const INDUSTRIES = [
   {
-    title: "Poultry Feed Mills",
-    text: "Supplying protein meals as essential raw materials for commercial feed manufacturing.",
+    title: "Feed Mills",
+    text: "Supplying protein meals as essential raw materials for commercial feed manufacturing across Pakistan.",
     image: img("/Oilseed Meals.png"),
     tag: "Feed Input",
   },
   {
-    title: "Commodity Storage",
-    text: "Secure bulk storage ensuring product quality and availability throughout the supply chain.",
+    title: "Oilseed Meals",
+    text: "High-quality meals derived from oilseed processing, meeting precise specifications for feed formulations.",
     image: img("/Commodity Storage.webp"),
-    tag: "Warehousing",
-  },
-  {
-    title: "Trading & Distribution",
-    text: "Nationwide distribution connecting global procurement sources to industrial end-buyers.",
-    image: img("/Trading and Distribution.webp"),
-    tag: "Logistics",
+    tag: "Oilseed Meals",
   },
 ];
 
@@ -219,49 +213,65 @@ export function Products() {
             </h2>
           </Up>
 
-          {/* 3 equal cards — stack on mobile */}
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {/* 2 equal cards — stack on mobile, side-by-side on sm+ */}
+          <div className="grid sm:grid-cols-2 gap-6">
             {INDUSTRIES.map((ind, i) => (
-              <Up key={ind.title} delay={0.14 + i * 0.08}>
+              <Up key={ind.title} delay={0.14 + i * 0.1}>
                 <div
-                  className="group overflow-hidden rounded-sm transition-[border-color] duration-300"
+                  className="group overflow-hidden rounded-xl transition-[border-color,box-shadow] duration-300"
                   style={{
-                    border: "1px solid rgba(200,150,30,0.15)",
-                    background: "rgba(255,255,255,0.03)",
+                    border: "1px solid rgba(200,150,30,0.18)",
+                    background: "rgba(255,255,255,0.04)",
+                    backdropFilter: "blur(12px)",
+                    WebkitBackdropFilter: "blur(12px)",
+                    boxShadow: "0 4px 24px rgba(0,0,0,0.15)",
                   }}
                 >
-                  <div className="relative overflow-hidden aspect-[16/9]">
+                  <div className="relative overflow-hidden aspect-[16/10]">
                     <Image
                       src={ind.image}
                       alt={ind.title}
                       fill
                       className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      sizes="(max-width: 640px) 100vw, 50vw"
                     />
                     <div className="absolute inset-0"
-                      style={{ background: "linear-gradient(to top, rgba(21,28,20,0.75) 0%, transparent 60%)" }}
+                      style={{ background: "linear-gradient(to top, rgba(21,28,20,0.82) 0%, rgba(21,28,20,0.1) 60%)" }}
                     />
-                    {/* Lot tag */}
-                    <div className="absolute top-3 left-3">
+                    {/* Glassmorphic lot tag */}
+                    <div className="absolute top-4 left-4">
                       <span
-                        className="stamp text-[#C8961E]"
-                        style={{ borderColor: "rgba(200,150,30,0.5)", background: "rgba(21,28,20,0.7)" }}
+                        className="font-mono uppercase rounded-lg px-3 py-1.5"
+                        style={{
+                          fontSize: "9.5px",
+                          letterSpacing: "0.16em",
+                          color: "#C8961E",
+                          background: "rgba(255,255,255,0.1)",
+                          backdropFilter: "blur(12px)",
+                          WebkitBackdropFilter: "blur(12px)",
+                          border: "1px solid rgba(200,150,30,0.4)",
+                        }}
                       >
                         {ind.tag}
                       </span>
                     </div>
                   </div>
-                  <div className="p-5">
-                    <h3 className="font-display font-bold text-[#F0EAD8] leading-snug mb-2"
-                      style={{ fontSize: "1.05rem" }}
+                  <div className="p-6 md:p-7">
+                    <h3 className="font-display font-bold text-[#F0EAD8] leading-snug mb-2.5"
+                      style={{ fontSize: "1.2rem" }}
                     >
                       {ind.title}
                     </h3>
-                    <p className="leading-relaxed text-[rgba(240,234,216,0.65)]"
-                      style={{ fontSize: "13px" }}
-                    >
+                    <p className="leading-relaxed" style={{ fontSize: "14px", color: "rgba(240,234,216,0.65)" }}>
                       {ind.text}
                     </p>
+                    <div className="mt-5 h-px" style={{ background: "rgba(200,150,30,0.2)" }} />
+                    <div className="mt-4 flex items-center gap-2">
+                      <span className="font-mono uppercase" style={{ fontSize: "10px", letterSpacing: "0.16em", color: "rgba(200,150,30,0.6)" }}>
+                        SKS Trading
+                      </span>
+                      <div className="flex-1 h-px" style={{ background: "rgba(200,150,30,0.12)" }} />
+                    </div>
                   </div>
                   {/* Bottom canola rule on hover */}
                   <div className="h-[2px] bg-[#C8961E] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />

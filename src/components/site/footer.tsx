@@ -1,7 +1,12 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { MapPin, Phone, ArrowUpRight } from "lucide-react";
 import { img } from "@/lib/image-path";
+import { motion } from "motion/react";
+
+const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 const NAV = [
   { href: "#who-we-are", label: "About" },
@@ -39,7 +44,6 @@ export function Footer() {
           sizes="100vw"
           aria-hidden="true"
         />
-        {/* Deep field-green overlay — matches brand palette */}
         <div
           className="absolute inset-0"
           style={{
@@ -58,29 +62,50 @@ export function Footer() {
         }}
       />
 
-      <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8 lg:px-10 pt-14 pb-8">
+      <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8 lg:px-10 pt-12 sm:pt-14 pb-8">
 
-        {/* Main grid — full column on mobile, 2-col on sm, 4-col on lg */}
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1.5fr]">
+        {/* Main grid — 1 col mobile → 2 col sm → 4 col lg */}
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1.5fr] lg:gap-8">
 
           {/* Col 1 — Brand + contact */}
-          <div>
-            <Image
-              src={img("/logo.png")}
-              alt="SKS – Sheikh Khalil & Sons"
-              width={112}
-              height={66}
-              className="object-contain object-left h-auto"
-            />
+          <div className="sm:col-span-2 lg:col-span-1">
+            <motion.div
+              initial={{ opacity: 0, y: 16, filter: "blur(5px)" }}
+              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.7, ease: EASE }}
+            >
+              <motion.div
+                animate={{ y: [0, -4, 0] }}
+                transition={{
+                  duration: 4.6,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+                className="inline-block"
+              >
+                <Image
+                  src={img("/logo.png")}
+                  alt="SKS – Sheikh Khalil & Sons"
+                  width={196}
+                  height={114}
+                  className="object-contain object-left h-auto w-[min(56vw,176px)] sm:w-[186px] lg:w-[196px]"
+                  style={{
+                    filter:
+                      "brightness(1.12) drop-shadow(0 4px 16px rgba(0,0,0,0.55)) drop-shadow(0 1px 3px rgba(0,0,0,0.35))",
+                  }}
+                />
+              </motion.div>
+            </motion.div>
             <p
-              className="mt-1.5 font-mono uppercase tracking-[0.24em]"
+              className="mt-2 font-mono uppercase tracking-[0.24em]"
               style={{ fontSize: "9px", color: "rgba(200,150,30,0.55)" }}
             >
               Sheikh Khalil &amp; Sons
             </p>
 
             <p
-              className="mt-5 leading-[1.78] max-w-[260px]"
+              className="mt-5 leading-[1.78] max-w-[280px]"
               style={{ fontSize: "13.5px", color: "rgba(240,234,216,0.55)" }}
             >
               Agricultural Commodity Trading since 1998 — oilseed meals and
@@ -88,7 +113,6 @@ export function Footer() {
             </p>
 
             <ul className="mt-6 space-y-4">
-              {/* Address */}
               <li className="flex items-start gap-3">
                 <MapPin
                   className="mt-0.5 flex-shrink-0"
@@ -107,7 +131,6 @@ export function Footer() {
                 </span>
               </li>
 
-              {/* Phone */}
               <li className="flex items-start gap-3">
                 <Phone
                   className="mt-0.5 flex-shrink-0"
@@ -192,8 +215,8 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Col 4 — CTA */}
-          <div>
+          {/* Col 4 — CTA + glass logo badge */}
+          <div className="sm:col-span-2 lg:col-span-1">
             <h3
               className="font-mono uppercase mb-5"
               style={{
@@ -205,7 +228,7 @@ export function Footer() {
               Work With Us
             </h3>
             <p
-              className="mb-5 leading-relaxed"
+              className="mb-5 leading-relaxed max-w-[32ch]"
               style={{ fontSize: "13.5px", color: "rgba(240,234,216,0.55)" }}
             >
               For product enquiries and commercial opportunities, connect with
@@ -213,49 +236,65 @@ export function Footer() {
             </p>
             <Link
               href="#contact"
-              className="flex items-center justify-between w-full rounded-sm px-4 py-3 font-semibold text-[#151C14] bg-[#C8961E] hover:opacity-90 active:scale-[0.98] transition-[opacity,transform] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8961E] focus-visible:ring-offset-2"
+              className="flex items-center justify-between w-full max-w-sm lg:max-w-none rounded-sm px-4 py-3.5 font-semibold text-[#151C14] bg-[#C8961E] hover:opacity-90 active:scale-[0.98] transition-[opacity,transform] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8961E] focus-visible:ring-offset-2"
               style={{ fontSize: "13.5px" }}
             >
               <span>Get in Touch</span>
               <ArrowUpRight style={{ width: "16px", height: "16px" }} />
             </Link>
 
-            {/* Est. stamp */}
-            <div
-              className="mt-4 flex items-center gap-3 p-3 rounded-sm"
-              style={{
-                border: "1px solid rgba(200,150,30,0.14)",
-                background: "rgba(200,150,30,0.05)",
-              }}
+            {/* Glassmorphic logo stamp — right-side brand mark */}
+            <motion.div
+              initial={{ opacity: 0, y: 14, filter: "blur(4px)" }}
+              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              viewport={{ once: true, margin: "-20px" }}
+              transition={{ duration: 0.65, delay: 0.12, ease: EASE }}
+              className="mt-5 max-w-sm lg:max-w-none"
             >
-              <div
-                className="flex items-center justify-center rounded-sm flex-shrink-0"
+              <motion.div
+                animate={{ y: [0, -2.5, 0] }}
+                transition={{
+                  duration: 5,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+                className="flex items-center gap-3.5 rounded-xl px-3.5 py-3 transition-shadow duration-300 hover:shadow-[0_10px_32px_rgba(0,0,0,0.28)]"
                 style={{
-                  width: "32px",
-                  height: "32px",
-                  background: "rgba(200,150,30,0.14)",
-                  border: "1px solid rgba(200,150,30,0.22)",
+                  background: "rgba(255,255,255,0.06)",
+                  backdropFilter: "blur(18px) saturate(1.45)",
+                  WebkitBackdropFilter: "blur(18px) saturate(1.45)",
+                  border: "1px solid rgba(255,255,255,0.12)",
+                  boxShadow:
+                    "0 8px 28px rgba(0,0,0,0.22), inset 0 1px 0 rgba(255,255,255,0.1)",
                 }}
               >
-                <span
-                  className="font-mono font-bold"
-                  style={{ fontSize: "9px", color: "#C8961E" }}
-                >
-                  SKS
-                </span>
-              </div>
-              <div>
-                <p
-                  className="font-mono uppercase tracking-[0.18em]"
-                  style={{ fontSize: "8.5px", color: "rgba(200,150,30,0.5)" }}
-                >
-                  Est. 1998
-                </p>
-                <p style={{ fontSize: "12px", color: "rgba(240,234,216,0.45)" }}>
-                  Multan, Pakistan
-                </p>
-              </div>
-            </div>
+                <Image
+                  src={img("/logo.png")}
+                  alt="SKS"
+                  width={72}
+                  height={42}
+                  className="object-contain h-auto w-[68px] sm:w-[76px] flex-shrink-0"
+                  style={{
+                    filter:
+                      "brightness(1.1) drop-shadow(0 2px 8px rgba(0,0,0,0.4))",
+                  }}
+                />
+                <div className="min-w-0">
+                  <p
+                    className="font-mono uppercase tracking-[0.18em]"
+                    style={{ fontSize: "9px", color: "rgba(200,150,30,0.65)" }}
+                  >
+                    Est. 1998
+                  </p>
+                  <p
+                    className="mt-0.5 truncate"
+                    style={{ fontSize: "12.5px", color: "rgba(240,234,216,0.55)" }}
+                  >
+                    Multan, Pakistan
+                  </p>
+                </div>
+              </motion.div>
+            </motion.div>
           </div>
         </div>
 

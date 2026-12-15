@@ -213,7 +213,7 @@ export function About() {
               ))}
             </div>
 
-            {/* Core values — 2×2 grid with hairline borders */}
+            {/* Core values — glassmorphic 2×2 with hover lift */}
             <Up delay={0.3}>
               <div className="mt-10">
                 <p
@@ -222,23 +222,55 @@ export function About() {
                 >
                   Core Values
                 </p>
-                <div
-                  className="grid grid-cols-2 gap-px"
-                  style={{ background: "#D4CEBC" }}
-                >
-                  {VALUES.map((v) => (
-                    <div
+                <div className="grid grid-cols-2 gap-3">
+                  {VALUES.map((v, i) => (
+                    <motion.div
                       key={v}
-                      className="px-5 py-4"
-                      style={{ background: "#FBF8F1" }}
+                      initial={{ opacity: 0, y: 18, filter: "blur(4px)" }}
+                      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                      viewport={{ once: true, margin: "-30px" }}
+                      transition={{
+                        duration: 0.55,
+                        delay: 0.08 + i * 0.07,
+                        ease: EASE,
+                      }}
+                      whileHover={{
+                        y: -4,
+                        transition: { duration: 0.25, ease: EASE },
+                      }}
+                      className="group relative overflow-hidden rounded-xl px-5 py-5 cursor-default"
+                      style={{
+                        background: "rgba(255,255,255,0.42)",
+                        backdropFilter: "blur(16px) saturate(1.35)",
+                        WebkitBackdropFilter: "blur(16px) saturate(1.35)",
+                        border: "1px solid rgba(255,255,255,0.55)",
+                        boxShadow:
+                          "0 6px 22px rgba(21,28,20,0.06), inset 0 1px 0 rgba(255,255,255,0.7)",
+                      }}
                     >
+                      {/* Soft gold wash on hover */}
                       <span
-                        className="font-display font-bold text-[#151C14]"
-                        style={{ fontSize: "1.05rem" }}
+                        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                        style={{
+                          background:
+                            "linear-gradient(135deg, rgba(200,150,30,0.08) 0%, transparent 55%)",
+                        }}
+                      />
+                      {/* Top edge shine */}
+                      <span
+                        className="pointer-events-none absolute inset-x-0 top-0 h-px"
+                        style={{
+                          background:
+                            "linear-gradient(90deg, transparent, rgba(255,255,255,0.85), transparent)",
+                        }}
+                      />
+                      <span
+                        className="relative font-display font-bold text-[#151C14]"
+                        style={{ fontSize: "clamp(1rem, 2.4vw, 1.12rem)" }}
                       >
                         {v}
                       </span>
-                    </div>
+                    </motion.div>
                   ))}
                 </div>
               </div>
