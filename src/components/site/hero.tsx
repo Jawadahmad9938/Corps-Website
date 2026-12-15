@@ -8,60 +8,49 @@ import { motion, useScroll, useTransform, AnimatePresence } from "motion/react";
 import { cn } from "@/lib/utils";
 import { img } from "@/lib/image-path";
 
-/* ─────────────────────────────────────────────────────────────
-   EASING — crisp cubic-bezier used throughout
-───────────────────────────────────────────────────────────── */
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
-/* ─────────────────────────────────────────────────────────────
-   SLIDESHOW IMAGES
-───────────────────────────────────────────────────────────── */
+/* ── Slideshow ───────────────────────────────────────────── */
 const SLIDES = [
   {
     src: img("/Oilseed Meals.png"),
     alt: "Oilseed meals warehouse",
-    from: { x: "0%",    y: "0%",    scale: 1.0  },
-    to:   { x: "-2.5%", y: "-2%",   scale: 1.08 },
+    from: { scale: 1.0,  x: "0%",    y: "0%"   },
+    to:   { scale: 1.06, x: "-2%",   y: "-1.5%" },
   },
   {
     src: img("/Commodity Storage.webp"),
     alt: "Commodity storage facility",
-    from: { x: "0%",    y: "0%",    scale: 1.08 },
-    to:   { x: "2.5%",  y: "-1.5%", scale: 1.0  },
+    from: { scale: 1.06, x: "0%",    y: "0%"   },
+    to:   { scale: 1.0,  x: "2%",    y: "-1%"  },
   },
   {
     src: img("/Trading and Distribution.webp"),
     alt: "Trading and distribution",
-    from: { x: "-2%",   y: "0%",    scale: 1.06 },
-    to:   { x: "1.5%",  y: "-2%",   scale: 1.0  },
+    from: { scale: 1.0,  x: "-1.5%", y: "0%"   },
+    to:   { scale: 1.06, x: "1.5%",  y: "-1.5%" },
   },
 ];
+const SLIDE_MS  = 6000;
+const FADE_S    = 1.2;
 
-const SLIDE_DURATION = 6000; // ms per slide
-const FADE_DURATION  = 1.4;  // s for crossfade
-
-/* ── Ken Burns slide layer ───────────────────────────────── */
 function Slide({ slide, active }: { slide: typeof SLIDES[0]; active: boolean }) {
   return (
     <AnimatePresence>
       {active && (
         <motion.div
           key={slide.src}
-          className="absolute inset-0 will-change-transform"
+          className="absolute inset-0"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: FADE_DURATION, ease: EASE }}
+          transition={{ duration: FADE_S, ease: EASE }}
         >
-          {/* Ken Burns — GPU-only: transform */}
           <motion.div
             className="absolute inset-0"
-            initial={{ x: slide.from.x, y: slide.from.y, scale: slide.from.scale }}
-            animate={{ x: slide.to.x,   y: slide.to.y,   scale: slide.to.scale   }}
-            transition={{
-              duration: SLIDE_DURATION / 1000 + 1,
-              ease: EASE,
-            }}
+            initial={{ scale: slide.from.scale, x: slide.from.x, y: slide.from.y }}
+            animate={{ scale: slide.to.scale,   x: slide.to.x,   y: slide.to.y   }}
+            transition={{ duration: SLIDE_MS / 1000 + 1, ease: EASE }}
           >
             <Image
               src={slide.src}
@@ -78,308 +67,234 @@ function Slide({ slide, active }: { slide: typeof SLIDES[0]; active: boolean }) 
   );
 }
 
-/* ── Dot indicator — enlarged hit target ────────────────── */
-function SlideDot({
-  active,
-  onClick,
-}: {
-  active: boolean;
-  onClick: () => void;
-}) {
-  return (
-    /* Hit area: 44×44px minimum */
-    <button
-      onClick={onClick}
-      className="relative flex items-center justify-center w-11 h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#C19B50]"
-      aria-label="Go to slide"
-    >
-      <span
-        className="relative overflow-hidden rounded-full transition-[width] duration-500"
-        style={{ width: active ? 24 : 8, height: 4 }}
-      >
-        <span className="absolute inset-0 rounded-full bg-[rgba(247,245,239,0.3)]" />
-        {active && (
-          <motion.span
-            key="fill"
-            className="absolute inset-y-0 left-0 rounded-full bg-[#C19B50]"
-            initial={{ width: "0%" }}
-            animate={{ width: "100%" }}
-            transition={{ duration: SLIDE_DURATION / 1000, ease: "linear" }}
-          />
-        )}
-      </span>
-    </button>
-  );
-}
-
-/* ─────────────────────────────────────────────────────────────
-   TUMBLING LETTERS  (3-D flip from above, per-character)
-───────────────────────────────────────────────────────────── */
-function TumblingLine({
-  text,
-  delay = 0,
-  className = "",
-}: {
-  text: string;
-  delay?: number;
-  className?: string;
-}) {
-  return (
-    <span
-      aria-label={text}
-      className={cn("block", className)}
-      style={{ perspective: "600px" }}
-    >
-      {text.split("").map((ch, i) => (
-        <motion.span
-          key={i}
-          initial={{ opacity: 0, y: "-100%", rotateX: -80 }}
-          animate={{ opacity: 1, y: "0%",    rotateX: 0 }}
-          transition={{
-            duration: 0.5,
-            delay: delay + i * 0.03,
-            ease: EASE,
-          }}
-          style={{ display: "inline-block", transformOrigin: "50% 0%" }}
-        >
-          {ch === " " ? "\u00A0" : ch}
-        </motion.span>
-      ))}
-    </span>
-  );
-}
-
-/* ─────────────────────────────────────────────────────────────
-   STATS — tabular-nums enforced
-───────────────────────────────────────────────────────────── */
-const stats = [
-  { value: "1998",       label: "Year of Establishment" },
-  { value: "2007",       label: "Industrial Expansion" },
-  { value: "Nationwide", label: "Trading Network" },
-  { value: "2027",       label: "Planned Feed Mill Operations" },
+/* ── Stats — 4 items in a ruled table, no grid overlap ───── */
+const STATS = [
+  { value: "1998",       label: "Est." },
+  { value: "2007",       label: "Expansion" },
+  { value: "Nationwide", label: "Network" },
+  { value: "2027",       label: "Feed Mill" },
 ];
 
-/* ═════════════════════════════════════════════════════════════
-   HERO
-═════════════════════════════════════════════════════════════ */
+/* ═══════════════════════ HERO ═══════════════════════════ */
 export function Hero() {
-  const heroRef  = useRef<HTMLElement>(null);
+  const heroRef = useRef<HTMLElement>(null);
   const [current, setCurrent] = useState(0);
 
-  /* Auto-advance slideshow */
   useEffect(() => {
-    const id = setInterval(() => {
-      setCurrent((c) => (c + 1) % SLIDES.length);
-    }, SLIDE_DURATION);
+    const id = setInterval(() => setCurrent(c => (c + 1) % SLIDES.length), SLIDE_MS);
     return () => clearInterval(id);
   }, []);
 
-  /* Scroll parallax — content layer only */
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end start"],
-  });
-  const contentY = useTransform(scrollYProgress, [0, 1], ["0%", "12%"]);
-  const overlayO = useTransform(scrollYProgress, [0, 0.5], [0.0, 0.45]);
+  const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
+  const contentY = useTransform(scrollYProgress, [0, 1], ["0%", "10%"]);
+  const overlayO = useTransform(scrollYProgress, [0, 0.6], [0, 0.5]);
 
   return (
     <section
       ref={heroRef}
       id="hero"
-      className="relative min-h-screen overflow-hidden bg-[#18382C]"
+      className="relative min-h-screen overflow-hidden"
+      style={{ background: "#1a2e1f" }}
     >
-      {/* ══ BACKGROUND — crossfade slideshow ══ */}
+      {/* ── Background ── */}
       <div className="absolute inset-0 z-0">
-        {SLIDES.map((slide, i) => (
-          <Slide key={slide.src} slide={slide} active={i === current} />
+        {SLIDES.map((s, i) => (
+          <Slide key={s.src} slide={s} active={i === current} />
         ))}
-
-        {/* Static gradient overlays */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#18382C]/95 via-[#18382C]/75 to-[#18382C]/30 z-10" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#18382C]/80 via-transparent to-[#18382C]/20 z-10" />
-
-        {/* Scroll-driven darkening */}
-        <motion.div
-          className="absolute inset-0 bg-[#0C1A10] z-20"
-          style={{ opacity: overlayO }}
+        {/* Left gradient — text legibility without muddying the whole image */}
+        <div className="absolute inset-0 z-10"
+          style={{ background: "linear-gradient(100deg, rgba(21,28,20,0.92) 0%, rgba(21,28,20,0.72) 50%, rgba(21,28,20,0.18) 100%)" }}
         />
+        {/* Top & bottom vignettes */}
+        <div className="absolute inset-x-0 top-0 h-32 z-10"
+          style={{ background: "linear-gradient(to bottom, rgba(21,28,20,0.5), transparent)" }}
+        />
+        <div className="absolute inset-x-0 bottom-0 h-24 z-10"
+          style={{ background: "linear-gradient(to top, rgba(21,28,20,0.6), transparent)" }}
+        />
+        {/* Scroll darkening */}
+        <motion.div className="absolute inset-0 z-20 bg-[#0a110b]" style={{ opacity: overlayO }} />
       </div>
 
-      {/* Fine grid texture */}
-      <div
-        className="absolute inset-0 z-[1] pointer-events-none"
-        style={{
-          backgroundImage: `linear-gradient(rgba(255,255,255,.022) 1px, transparent 1px),
-                            linear-gradient(90deg, rgba(255,255,255,.022) 1px, transparent 1px)`,
-          backgroundSize: "72px 72px",
-        }}
-      />
-
-      {/* ══ CONTENT ══ */}
+      {/* ── Content ── */}
       <motion.div
-        className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8 flex flex-col min-h-screen justify-center pt-28 pb-32 md:pt-32"
+        className="relative z-30 mx-auto max-w-6xl px-5 sm:px-8 lg:px-10 flex flex-col min-h-screen justify-center pt-24 pb-16 md:pt-32 md:pb-24"
         style={{ y: contentY }}
       >
-        <div className="max-w-[680px] xl:max-w-[760px]">
-
-          {/* Eyebrow */}
-          <motion.div
-            initial={{ opacity: 0, x: -16 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.55, delay: 0.1, ease: EASE }}
-            className="mb-7 flex items-center gap-3"
-          >
-            <motion.div
-              className="h-px bg-[#C19B50] flex-shrink-0"
-              initial={{ width: 0 }}
-              animate={{ width: 40 }}
-              transition={{ duration: 0.7, delay: 0.18, ease: EASE }}
-            />
-            <span className="font-mono text-[11px] uppercase tracking-[0.32em] text-[#C19B50]">
-              Established in 1998
-            </span>
-          </motion.div>
-
-          {/* Tumbling headline — 3 lines */}
-          <h1 className="font-display font-bold leading-[1.04] tracking-[-0.02em]">
-            <TumblingLine
-              text="A Trusted Name in"
-              delay={0.22}
-              className="text-[#F7F5EF] text-[2.4rem] sm:text-[3.2rem] md:text-[4rem] xl:text-[4.5rem]"
-            />
-            <TumblingLine
-              text="Agricultural Commodity"
-              delay={0.44}
-              className="text-[#C19B50] text-[2.4rem] sm:text-[3.2rem] md:text-[4rem] xl:text-[4.5rem]"
-            />
-            <TumblingLine
-              text="Trading."
-              delay={0.66}
-              className="text-[#F7F5EF] text-[2.4rem] sm:text-[3.2rem] md:text-[4rem] xl:text-[4.5rem]"
-            />
-          </h1>
-
-          {/* Subheading */}
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.9, ease: EASE }}
-            className="mt-7 max-w-md text-[15px] md:text-[16.5px] leading-[1.75] text-[rgba(247,245,239,0.70)]"
-          >
-            Specialising in oilseed meals and vegetable oils, serving
-            Pakistan&apos;s poultry and edible oil industries.
-          </motion.p>
-
-          {/* CTAs — active:scale press state, GPU-only transitions */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 1.05, ease: EASE }}
-            className="mt-10 flex flex-col sm:flex-row items-start sm:items-center gap-3.5"
-          >
-            <Link
-              href="#products"
-              className={cn(
-                "group relative inline-flex items-center gap-2.5 overflow-hidden",
-                "rounded-xl px-7 py-3.5",
-                "bg-[#C19B50] text-[13.5px] font-semibold text-[#1A1A1A]",
-                "border border-[#C19B50]",
-                /* GPU-only: transform + opacity — no box-shadow transition */
-                "transition-[transform,opacity] duration-[300ms]",
-                "hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]",
-                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#C19B50]"
-              )}
-              style={{ boxShadow: "0 4px 16px rgba(193,155,80,0.30)" }}
-            >
-              {/* Shine sweep */}
-              <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
-              <span className="relative z-10">Explore Our Products</span>
-              <ArrowRight className="relative z-10 w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-            </Link>
-
-            <Link
-              href="#contact"
-              className={cn(
-                "inline-flex items-center gap-2 rounded-xl px-7 py-3.5",
-                "text-[13.5px] font-medium text-[#F7F5EF]",
-                "border border-[rgba(247,245,239,0.28)]",
-                "bg-[rgba(255,255,255,0.05)] backdrop-blur-sm",
-                "transition-[transform,border-color,background-color] duration-[300ms]",
-                "hover:border-[rgba(247,245,239,0.55)] hover:bg-[rgba(255,255,255,0.10)] hover:-translate-y-0.5",
-                "active:translate-y-0 active:scale-[0.98]",
-                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#C19B50]"
-              )}
-            >
-              Contact Us
-            </Link>
-          </motion.div>
-        </div>
-
-        {/* Stats bar — stagger capped at 300ms total (4 items × 60ms = 240ms) */}
+        {/* Lot tag — trade-document identity */}
         <motion.div
-          initial={{ opacity: 0, y: 32 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 1.25, ease: EASE }}
-          className="mt-20 md:mt-28"
+          initial={{ opacity: 0, x: -12 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.5, delay: 0.1, ease: EASE }}
+          className="mb-8 flex items-center gap-3"
         >
-          <div className="mb-7 h-px w-full bg-gradient-to-r from-[#C19B50]/50 via-[rgba(247,245,239,0.12)] to-transparent" />
-          <div className="grid grid-cols-2 gap-y-7 gap-x-4 md:grid-cols-4 md:gap-0">
-            {stats.map((stat, i) => (
+          <div className="h-px flex-shrink-0 bg-[#C8961E]"
+            style={{ width: "clamp(24px, 5vw, 40px)" }}
+          />
+          <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.28em] text-[#C8961E]">
+            EST. 1998 · MULTAN, PAKISTAN
+          </span>
+        </motion.div>
+
+        {/* Headline — clamp prevents word-break on all screens */}
+        <h1
+          className="font-display font-bold leading-[1.06] tracking-[-0.02em] max-w-[18ch]"
+          style={{
+            wordBreak: "keep-all",
+            overflowWrap: "normal",
+            hyphens: "none",
+          }}
+        >
+          <motion.span
+            className="block text-[#F0EAD8]"
+            style={{ fontSize: "clamp(2rem, 6vw, 4.75rem)" }}
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.22, ease: EASE }}
+          >
+            A Trusted Name in
+          </motion.span>
+          <motion.span
+            className="block"
+            style={{ fontSize: "clamp(2rem, 6vw, 4.75rem)", color: "#C8961E" }}
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.36, ease: EASE }}
+          >
+            Agricultural
+          </motion.span>
+          <motion.span
+            className="block text-[#F0EAD8]"
+            style={{ fontSize: "clamp(2rem, 6vw, 4.75rem)" }}
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.5, ease: EASE }}
+          >
+            Commodity Trading.
+          </motion.span>
+        </h1>
+
+        {/* Subtext */}
+        <motion.p
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.68, ease: EASE }}
+          className="mt-6 max-w-[42ch] leading-[1.75] text-[rgba(240,234,216,0.72)]"
+          style={{ fontSize: "clamp(14px, 2vw, 16.5px)" }}
+        >
+          Specialising in oilseed meals and vegetable oils, serving
+          Pakistan&apos;s poultry and edible oil industries.
+        </motion.p>
+
+        {/* CTAs */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.82, ease: EASE }}
+          className="mt-8 flex flex-col xs:flex-row items-start gap-3"
+        >
+          <Link
+            href="#products"
+            className={cn(
+              "inline-flex items-center gap-2.5 rounded-sm px-6 py-3.5",
+              "bg-[#C8961E] text-[#151C14] text-[13.5px] font-semibold",
+              "transition-[transform,opacity] duration-200",
+              "hover:-translate-y-px hover:opacity-90 active:scale-[0.98]",
+              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8961E] focus-visible:ring-offset-2"
+            )}
+          >
+            Explore Products
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+          <Link
+            href="#contact"
+            className={cn(
+              "inline-flex items-center gap-2 rounded-sm px-6 py-3.5",
+              "text-[13.5px] font-medium text-[#F0EAD8]",
+              "border border-[rgba(240,234,216,0.3)]",
+              "transition-[border-color,background-color] duration-200",
+              "hover:border-[rgba(240,234,216,0.6)] hover:bg-[rgba(255,255,255,0.06)]",
+              "active:scale-[0.98]",
+              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8961E] focus-visible:ring-offset-2"
+            )}
+          >
+            Contact Us
+          </Link>
+        </motion.div>
+
+        {/* Stats — horizontal ruled table, never overlaps on mobile */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 1.0, ease: EASE }}
+          className="mt-14 md:mt-20"
+        >
+          {/* Top rule */}
+          <div className="h-px w-full mb-5" style={{ background: "rgba(200,150,30,0.4)" }} />
+
+          {/* 4 stats — always a row on desktop, 2×2 on mobile with safe sizing */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-y-6 gap-x-4">
+            {STATS.map((s, i) => (
               <motion.div
-                key={stat.label}
-                initial={{ opacity: 0, y: 12 }}
+                key={s.label}
+                initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 1.35 + i * 0.06, duration: 0.4, ease: EASE }}
+                transition={{ delay: 1.1 + i * 0.07, duration: 0.4, ease: EASE }}
                 className={cn(
-                  "relative",
-                  i < stats.length - 1 && "md:border-r md:border-[rgba(255,255,255,0.08)]"
+                  "pr-4",
+                  i < STATS.length - 1 && "md:border-r md:border-[rgba(200,150,30,0.2)]"
                 )}
               >
-                <div className={cn("md:px-8", i === 0 && "md:pl-0")}>
-                  <span
-                    className="font-display text-[2.1rem] md:text-[2.6rem] font-bold text-[#F7F5EF] leading-none block tabular"
-                    style={{ fontVariantNumeric: "tabular-nums" }}
-                  >
-                    {stat.value}
-                  </span>
-                  <span className="mt-2 block font-mono text-[9.5px] uppercase tracking-[0.22em] text-[#C19B50]/80">
-                    {stat.label}
-                  </span>
+                {/* Value — clamp prevents Nationwide from overflowing */}
+                <div
+                  className="font-display font-bold text-[#F0EAD8] leading-none tabular"
+                  style={{ fontSize: "clamp(1.6rem, 4vw, 2.4rem)", fontVariantNumeric: "tabular-nums" }}
+                >
+                  {s.value}
+                </div>
+                <div className="mt-2 font-mono uppercase tracking-[0.18em] text-[#C8961E]"
+                  style={{ fontSize: "clamp(8px, 1.5vw, 10px)" }}
+                >
+                  {s.label}
                 </div>
               </motion.div>
             ))}
           </div>
+
+          {/* Bottom rule */}
+          <div className="h-px w-full mt-5" style={{ background: "rgba(200,150,30,0.15)" }} />
         </motion.div>
 
-        {/* Slide indicators */}
+        {/* Slide dots */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 2, duration: 0.6, ease: EASE }}
-          className="mt-6 flex items-center gap-0 -ml-3"
+          transition={{ delay: 1.4, duration: 0.5 }}
+          className="mt-6 flex items-center gap-2"
         >
           {SLIDES.map((_, i) => (
-            <SlideDot
+            <button
               key={i}
-              active={i === current}
               onClick={() => setCurrent(i)}
-            />
+              aria-label={`Slide ${i + 1}`}
+              className="relative h-[3px] rounded-full overflow-hidden transition-[width] duration-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8961E]"
+              style={{ width: i === current ? 28 : 10, background: "rgba(240,234,216,0.25)" }}
+            >
+              {i === current && (
+                <motion.span
+                  className="absolute inset-y-0 left-0 rounded-full bg-[#C8961E]"
+                  initial={{ width: "0%" }}
+                  animate={{ width: "100%" }}
+                  transition={{ duration: SLIDE_MS / 1000, ease: "linear" }}
+                />
+              )}
+            </button>
           ))}
         </motion.div>
       </motion.div>
 
-      {/* Curved bottom wave */}
-      <div className="absolute bottom-0 inset-x-0 z-20 pointer-events-none">
-        <svg
-          viewBox="0 0 1440 56"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          className="w-full block"
-          preserveAspectRatio="none"
-        >
-          <path d="M0 56V30Q180 0 360 18Q540 36 720 24Q900 12 1080 28Q1260 44 1440 20V56Z" fill="#F7F5EF" />
-        </svg>
-      </div>
+      {/* Hard rule at bottom */}
+      <div className="absolute bottom-0 inset-x-0 z-30 h-px" style={{ background: "rgba(200,150,30,0.25)" }} />
     </section>
   );
 }

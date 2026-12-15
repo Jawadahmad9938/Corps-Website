@@ -2,28 +2,20 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Wheat, Droplets } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
 import { img } from "@/lib/image-path";
 
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
-function FadeUp({
-  children,
-  delay = 0,
-  className = "",
-}: {
-  children: React.ReactNode;
-  delay?: number;
-  className?: string;
-}) {
+function Up({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 32 }}
+      initial={{ opacity: 0, y: 28 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.65, delay, ease: EASE }}
+      viewport={{ once: true, margin: "-50px" }}
+      transition={{ duration: 0.6, delay, ease: EASE }}
       className={className}
     >
       {children}
@@ -31,342 +23,284 @@ function FadeUp({
   );
 }
 
-const oilseedMeals = [
-  {
-    name: "Soybean Meal",
-    text: "A protein-rich ingredient widely used in commercial poultry feed manufacturing.",
-  },
-  {
-    name: "Canola Meal",
-    text: "A source of protein and essential nutrients used in balanced feed formulations.",
-  },
-  {
-    name: "Rapeseed Meal",
-    text: "A plant-based protein source used in commercial feed production.",
-  },
-  {
-    name: "Sunflower Meal",
-    text: "A source of plant-based protein and fibre used in poultry feed formulations.",
-  },
+/* Oilseed meal specs */
+const MEALS = [
+  { name: "Soybean Meal",   spec: "High protein · Poultry grade" },
+  { name: "Canola Meal",    spec: "Balanced amino acid profile" },
+  { name: "Rapeseed Meal",  spec: "Plant-based protein source" },
+  { name: "Sunflower Meal", spec: "High fibre · Feed ingredient" },
 ];
 
-const vegetableOils = ["Soybean Oil", "Canola Oil", "Rapeseed Oil", "Sunflower Oil"];
+/* Vegetable oil specs */
+const OILS = [
+  { name: "Soybean Oil",   spec: "Crude / Degummed" },
+  { name: "Canola Oil",    spec: "Crude / Refined" },
+  { name: "Rapeseed Oil",  spec: "Crude / Refined" },
+  { name: "Sunflower Oil", spec: "Crude / Refined" },
+];
 
-const industries = [
+/* Industry cards */
+const INDUSTRIES = [
   {
     title: "Poultry Feed Mills",
-    text: "Supplying essential raw materials for commercial feed manufacturing.",
+    text: "Supplying protein meals as essential raw materials for commercial feed manufacturing.",
     image: img("/Oilseed Meals.png"),
+    tag: "Feed Input",
   },
   {
     title: "Commodity Storage",
-    text: "Secure bulk storage facilities ensuring product quality and availability throughout the year.",
+    text: "Secure bulk storage ensuring product quality and availability throughout the supply chain.",
     image: img("/Commodity Storage.webp"),
+    tag: "Warehousing",
   },
   {
     title: "Trading & Distribution",
-    text: "Nationwide distribution network connecting procurement sources to end buyers efficiently.",
+    text: "Nationwide distribution connecting global procurement sources to industrial end-buyers.",
     image: img("/Trading and Distribution.webp"),
+    tag: "Logistics",
   },
 ];
 
 export function Products() {
   return (
     <>
-      {/* ══════════════════════ PRODUCT PORTFOLIO ══════════════════════ */}
-      <section id="products" className="relative bg-[#F7F5EF] py-24 md:py-32 overflow-hidden">
-        {/* Background section number */}
-        <div className="absolute top-12 right-8 md:right-16 font-mono text-[80px] md:text-[120px] font-bold text-[#18382C]/[0.04] select-none leading-none pointer-events-none">
-          02
-        </div>
+      {/* ══ PRODUCT PORTFOLIO ══════════════════════════════════ */}
+      <section id="products" className="bg-parchment py-20 md:py-28">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
 
-        <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
           {/* Header */}
-          <FadeUp delay={0.05}>
-            <div className="flex items-center gap-3 mb-5">
-              <div className="h-px w-10 bg-[#C19B50]" />
-              <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#C19B50]">
-                Our Products
+          <Up delay={0.05}>
+            <div className="flex items-center gap-3 mb-4">
+              <div className="h-px w-8 bg-[#C8961E]" />
+              <span className="font-mono text-[10px] uppercase tracking-[0.26em] text-[#C8961E]">
+                Product Portfolio
               </span>
             </div>
-          </FadeUp>
+          </Up>
+          <Up delay={0.1}>
+            <h2 className="font-display font-bold tracking-[-0.02em] text-[#151C14] leading-[1.08] mb-3"
+              style={{ fontSize: "clamp(1.75rem, 4vw, 2.8rem)" }}
+            >
+              Our Products
+            </h2>
+          </Up>
+          <Up delay={0.16}>
+            <p className="text-[#5F6657] leading-relaxed max-w-[52ch] mb-12"
+              style={{ fontSize: "clamp(13.5px, 1.8vw, 15px)" }}
+            >
+              SKS trades oilseed meals and vegetable oils for Pakistan&apos;s
+              poultry and edible oil industries.
+            </p>
+          </Up>
 
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16">
-            <FadeUp delay={0.1}>
-              <h2 className="font-display text-4xl md:text-5xl font-bold tracking-[-0.02em] text-[#252525] leading-[1.08]">
-                Our Product Portfolio
-              </h2>
-            </FadeUp>
-            <FadeUp delay={0.18} className="max-w-sm">
-              <p className="text-sm leading-relaxed text-[#5A6B62]">
-                SKS specialises in the trading and distribution of oilseed meals
-                and vegetable oils for industrial and commercial applications.
-              </p>
-            </FadeUp>
-          </div>
+          {/* Two equal columns stacked on mobile, side-by-side on md+ */}
+          <div className="grid md:grid-cols-2 gap-6">
 
-          {/* Two-column product categories */}
-          <div className="grid lg:grid-cols-5 gap-8 items-start">
-
-            {/* Oilseed Meals — wider */}
-            <div className="lg:col-span-3">
-              <FadeUp delay={0.2}>
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#18382C]/[0.08]">
-                    <Wheat className="w-4 h-4 text-[#18382C]" strokeWidth={1.5} />
-                  </div>
-                  <h3 className="font-display text-2xl font-semibold tracking-[-0.02em] text-[#252525]">Oilseed Meals</h3>
-                </div>
-              </FadeUp>
-
-              <FadeUp delay={0.26}>
-                <p className="text-sm text-[#5A6B62] mb-6 leading-relaxed">
-                  Derived from oilseed processing, oilseed meals are valuable sources of protein used in poultry feed formulations.
-                </p>
-              </FadeUp>
-
-              {/* Product image — aspect ratio reserved, hairline border */}
-              <FadeUp delay={0.3} className="mb-6">
-                <div className="relative overflow-hidden rounded-xl aspect-[16/7] border border-[#18382C]/[0.08]">
+            {/* ── Oilseed Meals ── */}
+            <Up delay={0.2}>
+              <div className="rounded-sm overflow-hidden" style={{ border: "1px solid #D4CEBC" }}>
+                {/* Image */}
+                <div className="relative overflow-hidden aspect-[16/8]">
                   <Image
                     src={img("/Oilseed Meals.png")}
-                    alt="Oilseed meals"
+                    alt="Oilseed meals warehouse"
                     fill
-                    className="object-cover transition-transform duration-700 hover:scale-105"
-                    sizes="(max-width: 1024px) 100vw, 60vw"
+                    className="object-cover transition-transform duration-700 hover:scale-[1.03]"
+                    sizes="(max-width: 768px) 100vw, 50vw"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#18382C]/50 to-transparent" />
-                  <div className="absolute bottom-4 left-4">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#C19B50]">Category</span>
-                    <p className="font-display text-lg font-semibold text-[#F7F5EF]">Oilseed Meals</p>
-                  </div>
-                </div>
-              </FadeUp>
-
-              {/* 2×2 grid
-                  Concentric radius: outer rounded-xl (12px), padding p-5 (20px),
-                  no inner container — gold bar uses rounded-t-lg (8px) = 12-4 ✓ */}
-              <div className="grid sm:grid-cols-2 gap-3">
-                {oilseedMeals.map((p, i) => (
-                  <FadeUp key={p.name} delay={Math.min(0.34 + i * 0.06, 0.58)}>
-                    <div
-                      className={cn(
-                        "group relative p-5 rounded-xl",
-                        "border border-[#D8DDD7]",
-                        "bg-white",
-                        /* GPU-only: transform + background */
-                        "transition-[transform,background-color,border-color] duration-[300ms]",
-                        "hover:bg-[#18382C] hover:border-[#18382C]",
-                        "hover:-translate-y-1 active:translate-y-0 active:scale-[0.98]",
-                        "cursor-pointer",
-                        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C19B50] focus-visible:ring-offset-2"
-                      )}
-                    >
-                      {/* Gold accent bar — rounded-t-lg (8px) inside rounded-xl (12px) */}
-                      <div className="absolute top-0 left-0 right-0 h-0.5 bg-[#C19B50] rounded-t-lg opacity-0 group-hover:opacity-100 transition-opacity duration-150" />
-                      <h4 className="font-display text-sm font-semibold tracking-[-0.01em] text-[#252525] group-hover:text-[#F7F5EF] transition-[color] duration-150">
-                        {p.name}
-                      </h4>
-                      <p className="mt-1.5 text-xs leading-relaxed text-[#5A6B62] group-hover:text-[rgba(247,245,239,0.65)] transition-[color] duration-150">
-                        {p.text}
-                      </p>
-                      <div className="mt-3 flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity duration-150">
-                        <span className="text-[11px] font-semibold text-[#C19B50]">Enquire</span>
-                        <ArrowRight className="w-3 h-3 text-[#C19B50]" />
-                      </div>
-                    </div>
-                  </FadeUp>
-                ))}
-              </div>
-            </div>
-
-            {/* Vegetable Oils — narrower */}
-            <div className="lg:col-span-2">
-              <FadeUp delay={0.22}>
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#C19B50]/[0.12]">
-                    <Droplets className="w-4 h-4 text-[#C19B50]" strokeWidth={1.5} />
-                  </div>
-                  <h3 className="font-display text-2xl font-semibold tracking-[-0.02em] text-[#252525]">Vegetable Oils</h3>
-                </div>
-              </FadeUp>
-
-              <FadeUp delay={0.28}>
-                <p className="text-sm text-[#5A6B62] mb-6 leading-relaxed">
-                  Extracted through oilseed processing, vegetable oils serve as raw materials for the edible oil and refining industries.
-                </p>
-              </FadeUp>
-
-              {/* Oil image — hairline border */}
-              <FadeUp delay={0.32} className="mb-6">
-                <div className="relative overflow-hidden rounded-xl aspect-[4/3] border border-[#18382C]/[0.08]">
-                  <Image
-                    src={img("/Trading and Distribution.webp")}
-                    alt="Vegetable oils trading and distribution"
-                    fill
-                    className="object-cover transition-transform duration-700 hover:scale-105"
-                    sizes="(max-width: 1024px) 100vw, 40vw"
+                  <div className="absolute inset-0"
+                    style={{ background: "linear-gradient(to top, rgba(21,28,20,0.65), transparent 55%)" }}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#18382C]/60 to-transparent" />
-                  <div className="absolute bottom-4 left-4">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#C19B50]">Category</span>
-                    <p className="font-display text-lg font-semibold text-[#F7F5EF]">Vegetable Oils</p>
+                  <div className="absolute bottom-3 left-4">
+                    <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#C8961E]">
+                      Category · Meals
+                    </span>
+                    <p className="font-display font-bold text-[#F0EAD8] leading-none" style={{ fontSize: "1.15rem" }}>
+                      Oilseed Meals
+                    </p>
                   </div>
                 </div>
-              </FadeUp>
 
-              {/* Oil list */}
-              <FadeUp delay={0.4}>
-                <div className="bg-[#18382C] rounded-xl p-5 space-y-2.5">
-                  {vegetableOils.map((oil) => (
+                {/* Spec list */}
+                <div className="bg-[#FBF8F1]">
+                  {MEALS.map((m, i) => (
                     <div
-                      key={oil}
-                      className="flex items-center justify-between py-2.5 border-b border-[rgba(247,245,239,0.08)] last:border-0"
+                      key={m.name}
+                      className="spec-row px-5"
+                      style={{ background: i % 2 === 0 ? "#FBF8F1" : "#F5F0E4" }}
                     >
-                      <div className="flex items-center gap-3">
-                        <span className="size-1.5 rounded-full bg-[#C19B50] flex-shrink-0" />
-                        <span className="text-sm font-medium text-[#F7F5EF]">{oil}</span>
-                      </div>
-                      <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-[rgba(193,155,80,0.6)]">
-                        Available
-                      </span>
+                      <span className="font-medium" style={{ color: "#151C14", fontSize: "13px" }}>{m.name}</span>
+                      <span style={{ color: "#5F6657", fontSize: "11px" }}>{m.spec}</span>
                     </div>
                   ))}
+                  <div className="p-4 border-t border-[#D4CEBC]">
+                    <Link
+                      href="#contact"
+                      className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#24382A] hover:text-[#C8961E] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8961E] rounded-sm"
+                    >
+                      Enquire about Meals
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
                 </div>
-              </FadeUp>
-            </div>
-          </div>
+              </div>
+            </Up>
 
-          {/* CTA */}
-          <FadeUp delay={0.1} className="mt-14 text-center">
-            <Link
-              href="#contact"
-              className={cn(
-                "group inline-flex items-center gap-3 overflow-hidden",
-                "rounded-full px-8 py-4",
-                "border border-[#18382C]",
-                "text-sm font-semibold text-[#18382C]",
-                "transition-[transform,background-color,color,border-color] duration-[300ms]",
-                "hover:bg-[#18382C] hover:text-[#F7F5EF]",
-                "hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]",
-                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C19B50] focus-visible:ring-offset-2"
-              )}
-            >
-              Explore Our Full Product Portfolio
-              <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-            </Link>
-          </FadeUp>
+            {/* ── Vegetable Oils ── */}
+            <Up delay={0.26}>
+              <div className="rounded-sm overflow-hidden" style={{ border: "1px solid #D4CEBC" }}>
+                {/* Image */}
+                <div className="relative overflow-hidden aspect-[16/8]">
+                  <Image
+                    src={img("/Trading and Distribution.webp")}
+                    alt="Trading and distribution"
+                    fill
+                    className="object-cover transition-transform duration-700 hover:scale-[1.03]"
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                  />
+                  <div className="absolute inset-0"
+                    style={{ background: "linear-gradient(to top, rgba(21,28,20,0.65), transparent 55%)" }}
+                  />
+                  <div className="absolute bottom-3 left-4">
+                    <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#C8961E]">
+                      Category · Oils
+                    </span>
+                    <p className="font-display font-bold text-[#F0EAD8] leading-none" style={{ fontSize: "1.15rem" }}>
+                      Vegetable Oils
+                    </p>
+                  </div>
+                </div>
+
+                {/* Spec list */}
+                <div className="bg-[#FBF8F1]">
+                  {OILS.map((o, i) => (
+                    <div
+                      key={o.name}
+                      className="spec-row px-5"
+                      style={{ background: i % 2 === 0 ? "#FBF8F1" : "#F5F0E4" }}
+                    >
+                      <span className="font-medium" style={{ color: "#151C14", fontSize: "13px" }}>{o.name}</span>
+                      <span style={{ color: "#5F6657", fontSize: "11px" }}>{o.spec}</span>
+                    </div>
+                  ))}
+                  <div className="p-4 border-t border-[#D4CEBC]">
+                    <Link
+                      href="#contact"
+                      className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#24382A] hover:text-[#C8961E] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8961E] rounded-sm"
+                    >
+                      Enquire about Oils
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </Up>
+          </div>
         </div>
       </section>
 
-      {/* ══════════════════════ INDUSTRIES WE SERVE ══════════════════════ */}
-      <section id="industries" className="relative bg-[#18382C] py-24 md:py-32 overflow-hidden">
-        {/* Background section number */}
-        <div className="absolute top-12 right-8 md:right-16 font-mono text-[80px] md:text-[120px] font-bold text-[rgba(247,245,239,0.03)] select-none leading-none pointer-events-none">
-          03
-        </div>
+      {/* ══ INDUSTRIES WE SERVE ════════════════════════════════ */}
+      <section id="industries" className="bg-field py-20 md:py-28">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
 
-        {/* Dot grid */}
-        <div
-          className="absolute inset-0 opacity-[0.06]"
-          style={{
-            backgroundImage: "radial-gradient(circle, #C19B50 1px, transparent 1px)",
-            backgroundSize: "40px 40px",
-          }}
-        />
-
-        <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
-          <FadeUp delay={0.05}>
-            <div className="flex items-center gap-3 mb-5">
-              <div className="h-px w-10 bg-[#C19B50]" />
-              <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#C19B50]">
+          <Up delay={0.05}>
+            <div className="flex items-center gap-3 mb-4">
+              <div className="h-px w-8 bg-[#C8961E]" />
+              <span className="font-mono text-[10px] uppercase tracking-[0.26em] text-[#C8961E]">
                 Our Customers
               </span>
             </div>
-          </FadeUp>
-
-          <FadeUp delay={0.12}>
-            <h2 className="font-display text-4xl md:text-5xl font-bold tracking-[-0.02em] text-[#F7F5EF] leading-[1.08] mb-16">
+          </Up>
+          <Up delay={0.1}>
+            <h2 className="font-display font-bold tracking-[-0.02em] text-[#F0EAD8] leading-[1.08] mb-12"
+              style={{ fontSize: "clamp(1.75rem, 4vw, 2.8rem)" }}
+            >
               Industries We Serve
             </h2>
-          </FadeUp>
+          </Up>
 
-          {/* Industry cards — aspect ratio reserved, hairline border */}
-          <div className="grid md:grid-cols-3 gap-6">
-            {industries.map((ind, i) => (
-              <FadeUp key={ind.title} delay={Math.min(0.15 + i * 0.08, 0.31)}>
-                <div className="group relative overflow-hidden rounded-2xl bg-[rgba(255,255,255,0.04)] border border-[rgba(255,255,255,0.08)] transition-[border-color] duration-[300ms] hover:border-[rgba(193,155,80,0.4)]">
-                  {/* Image — aspect ratio reserved prevents CLS */}
+          {/* 3 equal cards — stack on mobile */}
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {INDUSTRIES.map((ind, i) => (
+              <Up key={ind.title} delay={0.14 + i * 0.08}>
+                <div
+                  className="group overflow-hidden rounded-sm transition-[border-color] duration-300"
+                  style={{
+                    border: "1px solid rgba(200,150,30,0.15)",
+                    background: "rgba(255,255,255,0.03)",
+                  }}
+                >
                   <div className="relative overflow-hidden aspect-[16/9]">
                     <Image
                       src={ind.image}
                       alt={ind.title}
                       fill
-                      className="object-cover transition-transform duration-700 group-hover:scale-105"
-                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#18382C]/80 via-[#18382C]/20 to-transparent" />
+                    <div className="absolute inset-0"
+                      style={{ background: "linear-gradient(to top, rgba(21,28,20,0.75) 0%, transparent 60%)" }}
+                    />
+                    {/* Lot tag */}
+                    <div className="absolute top-3 left-3">
+                      <span
+                        className="stamp text-[#C8961E]"
+                        style={{ borderColor: "rgba(200,150,30,0.5)", background: "rgba(21,28,20,0.7)" }}
+                      >
+                        {ind.tag}
+                      </span>
+                    </div>
                   </div>
-
-                  {/* Content */}
-                  <div className="p-6">
-                    <h3 className="font-display text-xl font-semibold tracking-[-0.015em] text-[#F7F5EF] mb-2">
+                  <div className="p-5">
+                    <h3 className="font-display font-bold text-[#F0EAD8] leading-snug mb-2"
+                      style={{ fontSize: "1.05rem" }}
+                    >
                       {ind.title}
                     </h3>
-                    <p className="text-sm leading-relaxed text-[rgba(168,196,180,0.75)]">
+                    <p className="leading-relaxed text-[rgba(240,234,216,0.65)]"
+                      style={{ fontSize: "13px" }}
+                    >
                       {ind.text}
                     </p>
                   </div>
-
-                  {/* Bottom gold bar on hover — GPU transform */}
-                  <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#C19B50] scale-x-0 group-hover:scale-x-100 transition-transform duration-[300ms] ease-[cubic-bezier(0.16,1,0.3,1)] origin-left" />
+                  {/* Bottom canola rule on hover */}
+                  <div className="h-[2px] bg-[#C8961E] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
                 </div>
-              </FadeUp>
+              </Up>
             ))}
           </div>
 
-          {/* Work With Us CTA */}
-          <FadeUp delay={0.1} className="mt-20">
+          {/* CTA strip */}
+          <Up delay={0.1} className="mt-14">
             <div
-              className="relative overflow-hidden rounded-2xl px-8 py-10 md:px-14 md:py-14 text-center"
-              style={{
-                background: "linear-gradient(135deg, rgba(193,155,80,0.12) 0%, rgba(193,155,80,0.05) 100%)",
-                border: "1px solid rgba(193,155,80,0.20)",
-              }}
+              className="rounded-sm px-6 py-8 md:px-10 md:py-10 flex flex-col md:flex-row md:items-center justify-between gap-6"
+              style={{ border: "1px solid rgba(200,150,30,0.2)", background: "rgba(200,150,30,0.06)" }}
             >
-              {/* Soft ambient glows — no transition, static */}
-              <div className="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-[#C19B50]/5 blur-3xl pointer-events-none" />
-              <div className="absolute -bottom-20 -left-20 w-64 h-64 rounded-full bg-[#C19B50]/5 blur-3xl pointer-events-none" />
-
-              <div className="relative">
-                <span className="inline-block font-mono text-xs uppercase tracking-[0.3em] text-[#C19B50] mb-4">
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#C8961E] mb-2">
                   Work With Us
-                </span>
-                <h3 className="font-display text-3xl md:text-4xl font-bold tracking-[-0.02em] text-[#F7F5EF] mb-4">
-                  Let&apos;s Start a Conversation
-                </h3>
-                <p className="max-w-lg mx-auto text-base text-[rgba(168,196,180,0.75)] mb-8">
-                  Connect with our team for product enquiries and commercial opportunities.
                 </p>
-                <Link
-                  href="#contact"
-                  className={cn(
-                    "group inline-flex items-center gap-3",
-                    "rounded-full px-8 py-4",
-                    "bg-[#C19B50] text-sm font-semibold text-[#252525]",
-                    "transition-[transform,opacity] duration-[300ms]",
-                    "hover:opacity-90 hover:-translate-y-0.5",
-                    "active:translate-y-0 active:scale-[0.98]",
-                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#C19B50]"
-                  )}
-                  style={{ boxShadow: "0 4px 16px rgba(193,155,80,0.28)" }}
+                <h3 className="font-display font-bold text-[#F0EAD8] leading-snug"
+                  style={{ fontSize: "clamp(1.3rem, 3vw, 1.8rem)" }}
                 >
-                  Get in Touch
-                  <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-                </Link>
+                  Ready to discuss your requirements?
+                </h3>
               </div>
+              <Link
+                href="#contact"
+                className={cn(
+                  "flex-shrink-0 inline-flex items-center gap-2 rounded-sm px-7 py-3.5",
+                  "bg-[#C8961E] text-[#151C14] text-[13.5px] font-semibold",
+                  "transition-[transform,opacity] duration-200",
+                  "hover:-translate-y-px hover:opacity-90 active:scale-[0.98]",
+                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8961E] focus-visible:ring-offset-2"
+                )}
+              >
+                Get in Touch
+                <ArrowRight className="w-4 h-4" />
+              </Link>
             </div>
-          </FadeUp>
+          </Up>
         </div>
       </section>
     </>

@@ -76,8 +76,8 @@ export function Navbar() {
               background: atTop
                 ? "transparent"
                 : entering
-                  ? "rgba(247,245,239,0.45)"
-                  : "rgba(247,245,239,0.80)",
+                  ? "rgba(240,234,216,0.5)"
+                  : "rgba(240,234,216,0.88)",
               backdropFilter: atTop ? "none" : entering ? "blur(12px) saturate(1.4)" : "blur(24px) saturate(1.8)",
               WebkitBackdropFilter: atTop ? "none" : entering ? "blur(12px) saturate(1.4)" : "blur(24px) saturate(1.8)",
               borderWidth: "1px",
@@ -85,13 +85,13 @@ export function Navbar() {
               borderColor: atTop
                 ? "transparent"
                 : entering
-                  ? "rgba(24,56,44,0.06)"
-                  : "rgba(24,56,44,0.10)",
+                  ? "rgba(21,28,20,0.08)"
+                  : "rgba(21,28,20,0.12)",
               boxShadow: atTop
                 ? "none"
                 : scrolled
-                  ? "0 4px 24px rgba(24,56,44,0.09), 0 1px 0 rgba(255,255,255,0.75) inset"
-                  : "0 2px 10px rgba(24,56,44,0.06)",
+                  ? "0 4px 24px rgba(21,28,20,0.1), 0 1px 0 rgba(255,255,255,0.7) inset"
+                  : "0 2px 10px rgba(21,28,20,0.07)",
             }}
           >
             {/* Top-edge shine when glassed */}
@@ -141,8 +141,8 @@ export function Navbar() {
                       "transition-[color] duration-150",
                       "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C19B50] focus-visible:ring-offset-1",
                       onDark
-                        ? "text-[rgba(247,245,239,0.82)] hover:text-[#F7F5EF]"
-                        : "text-[#3A3A3A] hover:text-[#18382C]"
+                        ? "text-[rgba(240,234,216,0.82)] hover:text-[#F0EAD8]"
+                        : "text-[#3A3A3A] hover:text-[#1a2512]"
                     )}
                   >
                     <AnimatePresence>
@@ -151,7 +151,7 @@ export function Navbar() {
                           layoutId="nav-pill"
                           className={cn(
                             "absolute inset-0 rounded-lg",
-                            onDark ? "bg-white/10" : "bg-[#18382C]/[0.07]"
+                            onDark ? "bg-white/10" : "bg-[#1a2512]/[0.07]"
                           )}
                           initial={{ opacity: 0 }}
                           animate={{ opacity: 1 }}
@@ -176,10 +176,10 @@ export function Navbar() {
                     animate={{ opacity: 1, x: 0 }}
                     exit={{ opacity: 0, x: 8 }}
                     transition={{ duration: 0.3, ease: EASE }}
-                    className="hidden lg:flex items-center gap-1.5 font-mono text-[11px] text-[#5A6B62] hover:text-[#18382C] transition-[color] duration-150"
+                    className="hidden lg:flex items-center gap-1.5 font-mono text-[11px] text-[#5F6657] hover:text-[#1a2512] transition-[color] duration-150"
                     style={{ fontVariantNumeric: "tabular-nums" }}
                   >
-                    <Phone className="w-3 h-3 text-[#C19B50]" />
+                    <Phone className="w-3 h-3 text-[#C8961E]" />
                     061 6525951
                   </motion.a>
                 )}
@@ -196,18 +196,18 @@ export function Navbar() {
                   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#C19B50]",
                   atTop
                     ? [
-                        "bg-[rgba(255,255,255,0.14)] text-[#F7F5EF]",
+                        "bg-[rgba(255,255,255,0.14)] text-[#F0EAD8]",
                         "border border-[rgba(255,255,255,0.28)]",
                         "hover:bg-[rgba(255,255,255,0.22)] hover:border-[rgba(255,255,255,0.46)]",
                       ].join(" ")
                     : entering
                       ? [
-                          "bg-[rgba(24,56,44,0.65)] text-[#F7F5EF]",
-                          "border border-[rgba(24,56,44,0.0)]",
-                          "hover:bg-[rgba(24,56,44,0.80)]",
+                          "bg-[rgba(26,37,18,0.65)] text-[#F0EAD8]",
+                          "border border-[rgba(26,37,18,0.0)]",
+                          "hover:bg-[rgba(26,37,18,0.80)]",
                         ].join(" ")
                       : [
-                          "bg-[#18382C] text-[#F7F5EF]",
+                          "bg-[#C8961E] text-[#151C14]",
                           "hover:-translate-y-px",
                         ].join(" ")
                 )}
@@ -266,15 +266,15 @@ export function Navbar() {
               transition={{ duration: 0.35, ease: EASE }}
               className="fixed inset-y-0 right-0 z-[70] w-full max-w-[300px] flex flex-col md:hidden"
               style={{
-                background: "rgba(247,245,239,0.96)",
+                background: "rgba(240,234,216,0.97)",
                 backdropFilter: "blur(32px) saturate(1.9)",
                 WebkitBackdropFilter: "blur(32px) saturate(1.9)",
-                borderLeft: "1px solid rgba(24,56,44,0.09)",
-                boxShadow: "-8px 0 32px rgba(24,56,44,0.14)",
+                borderLeft: "1px solid rgba(21,28,20,0.09)",
+                boxShadow: "-8px 0 32px rgba(21,28,20,0.14)",
               }}
             >
               {/* Panel header */}
-              <div className="flex items-center justify-between px-5 pt-5 pb-4" style={{ borderBottom: "1px solid rgba(24,56,44,0.07)" }}>
+              <div className="flex items-center justify-between px-5 pt-5 pb-4" style={{ borderBottom: "1px solid rgba(21,28,20,0.07)" }}>
                 <Image
                   src={img("/logo.png")}
                   alt="SKS – Sheikh Khalil & Sons"
@@ -286,7 +286,7 @@ export function Navbar() {
                 <button
                   onClick={() => setMobileOpen(false)}
                   aria-label="Close menu"
-                  className="flex items-center justify-center w-11 h-11 rounded-xl bg-[#18382C]/[0.07] text-[#252525] hover:bg-[#18382C]/[0.12] transition-[background-color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C19B50] focus-visible:ring-offset-1"
+                  className="flex items-center justify-center w-11 h-11 rounded-xl bg-[#1a2512]/[0.07] text-[#151C14] hover:bg-[#1a2512]/[0.12] transition-[background-color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8961E] focus-visible:ring-offset-1"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -307,15 +307,14 @@ export function Navbar() {
                       className={cn(
                         "group flex items-center justify-between",
                         "px-4 py-3.5 mb-0.5 rounded-xl",
-                        /* min 44px height satisfied by py-3.5 + text */
-                        "text-[15px] font-medium text-[#252525]",
-                        "hover:bg-[#18382C]/[0.07] hover:text-[#18382C]",
+                        "text-[15px] font-medium text-[#151C14]",
+                        "hover:bg-[#1a2512]/[0.07] hover:text-[#1a2512]",
                         "transition-[background-color,color] duration-150",
-                        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C19B50] focus-visible:ring-inset"
+                        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8961E] focus-visible:ring-inset"
                       )}
                     >
                       <span>{link.label}</span>
-                      <ArrowUpRight className="w-3.5 h-3.5 text-[#C19B50] opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-[transform,opacity] duration-150" />
+                      <ArrowUpRight className="w-3.5 h-3.5 text-[#C8961E] opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-[transform,opacity] duration-150" />
                     </Link>
                   </motion.div>
                 ))}
@@ -335,11 +334,11 @@ export function Navbar() {
                   className={cn(
                     "flex items-center justify-center gap-2",
                     "w-full py-3.5 rounded-xl",
-                    "bg-[#18382C] text-[#F7F5EF]",
+                    "bg-[#C8961E] text-[#151C14]",
                     "text-[13.5px] font-semibold",
                     "transition-[transform] duration-150",
                     "active:scale-[0.98]",
-                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C19B50] focus-visible:ring-offset-2"
+                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8961E] focus-visible:ring-offset-2"
                   )}
                   style={{ boxShadow: "0 2px 12px rgba(24,56,44,0.20)" }}
                 >
@@ -353,7 +352,7 @@ export function Navbar() {
                     className="flex items-center gap-1.5 text-[11px] font-mono text-[#5A6B62] hover:text-[#18382C] transition-[color] duration-150"
                     style={{ fontVariantNumeric: "tabular-nums" }}
                   >
-                    <Phone className="w-3 h-3 text-[#C19B50]" />
+                    <Phone className="w-3 h-3 text-[#C8961E]" />
                     061 6525951
                   </a>
                   <span className="text-[#D8DDD7]">·</span>
@@ -362,7 +361,7 @@ export function Navbar() {
                     className="flex items-center gap-1.5 text-[11px] font-mono text-[#5A6B62] hover:text-[#18382C] transition-[color] duration-150"
                     style={{ fontVariantNumeric: "tabular-nums" }}
                   >
-                    <Phone className="w-3 h-3 text-[#C19B50]" />
+                    <Phone className="w-3 h-3 text-[#C8961E]" />
                     0300 8638822
                   </a>
                   <span className="text-[#D8DDD7]">·</span>

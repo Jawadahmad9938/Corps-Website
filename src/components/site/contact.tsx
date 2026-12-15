@@ -10,18 +10,19 @@ import { cn } from "@/lib/utils";
 
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
-const contactDetails = [
-  {
-    icon: MapPin,
-    label: "Office Address",
-    value: "3-Rehman Commercial Centre, Near Grain Market, Vehari Road, Multan",
-  },
-  {
-    icon: Phone,
-    label: "Telephone",
-    value: "061 6525951 / 0614230231 / 0300 8638822",
-  },
-];
+function Up({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-50px" }}
+      transition={{ duration: 0.6, delay, ease: EASE }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
 
 export function Contact() {
   const [sent, setSent] = useState(false);
@@ -29,223 +30,191 @@ export function Contact() {
   return (
     <section
       id="contact"
-      className="relative overflow-hidden py-24 md:py-32"
-      style={{ background: "#F7F5EF" }}
+      className="bg-parchment py-20 md:py-28"
+      style={{ borderTop: "1px solid #D4CEBC" }}
     >
-      {/* Top rule — 1px hairline */}
-      <div
-        className="absolute left-0 right-0 top-0 h-px"
-        style={{ background: "linear-gradient(90deg, transparent, #C19B50 30%, #C19B50 70%, transparent)" }}
-      />
-
-      <div className="relative z-10 mx-auto max-w-6xl px-6">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
 
         {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.55, ease: EASE }}
-          className="mb-14 max-w-2xl"
-        >
-          <p className="eyebrow">04 / Contact Us</p>
-          <h2 className="font-display mt-3 text-4xl font-semibold tracking-[-0.02em] text-[#252525] md:text-5xl leading-[1.08]">
+        <Up delay={0.05}>
+          <div className="flex items-center gap-3 mb-4">
+            <div className="h-px w-8 bg-[#C8961E]" />
+            <span className="font-mono text-[10px] uppercase tracking-[0.26em] text-[#C8961E]">
+              Contact
+            </span>
+          </div>
+        </Up>
+        <Up delay={0.1}>
+          <h2 className="font-display font-bold tracking-[-0.02em] text-[#151C14] leading-[1.08] mb-3"
+            style={{ fontSize: "clamp(1.75rem, 4vw, 2.8rem)" }}
+          >
             Get in Touch
           </h2>
-          <div className="rule-gold mt-6 w-24" />
-          <p className="mt-5 text-[14.5px] leading-relaxed text-[#5A6B62]">
+        </Up>
+        <Up delay={0.16}>
+          <p className="text-[#5F6657] leading-relaxed mb-12 max-w-[48ch]"
+            style={{ fontSize: "clamp(13.5px, 1.8vw, 15px)" }}
+          >
             For product availability, commercial enquiries and business
-            opportunities, please contact our team.
+            opportunities, contact our trading team in Multan.
           </p>
-        </motion.div>
+        </Up>
 
-        <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
+        <div className="grid gap-8 lg:grid-cols-[1fr_1.3fr] lg:gap-12 items-start">
 
-          {/* Left: Company details + contact info */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.55, delay: 0.1, ease: EASE }}
-          >
-            {/* Company card */}
+          {/* Left — company info */}
+          <Up delay={0.12}>
+            {/* SKS identity block */}
             <div
-              className="mb-8 rounded-2xl p-7"
-              style={{
-                background: "#18382C",
-                border: "1px solid rgba(193,155,80,0.18)",
-              }}
+              className="rounded-sm p-6 mb-5"
+              style={{ background: "#1a2512", border: "1px solid rgba(200,150,30,0.2)" }}
             >
-              <p className="font-mono text-[9.5px] uppercase tracking-[0.26em] text-[rgba(193,155,80,0.7)]">
-                Sheikh Khalil & Sons
-              </p>
-              <p className="mt-1 font-display text-2xl font-semibold tracking-[-0.02em] text-[#F7F5EF]">SKS</p>
-              <p className="mt-1 text-[13px] text-[rgba(168,196,180,0.8)]">Multan, Pakistan</p>
-              <div
-                className="mt-4 h-px w-full"
-                style={{ background: "rgba(193,155,80,0.18)" }}
-              />
-              <p className="mt-4 text-[12.5px] leading-relaxed text-[rgba(168,196,180,0.75)]">
-                Agricultural Commodity Trading Since 1998 — specialising in
-                oilseed meals and vegetable oils for Pakistan&apos;s poultry and
-                edible oil industries.
-              </p>
-            </div>
-
-            {/* Contact detail cards */}
-            <div className="space-y-3">
-              {contactDetails.map((d) => (
-                <div
-                  key={d.label}
-                  className="flex items-start gap-4 rounded-xl p-5 glass-card"
-                >
-                  <span
-                    className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-lg"
-                    style={{ background: "rgba(24,56,44,0.08)", border: "1px solid rgba(24,56,44,0.10)" }}
-                  >
-                    <d.icon className="size-4 text-[#18382C]" strokeWidth={1.6} />
-                  </span>
-                  <div>
-                    <p className="font-mono text-[9.5px] uppercase tracking-[0.2em] text-[#6B5020]">
-                      {d.label}
-                    </p>
-                    <p
-                      className="mt-1 text-[13.5px] font-medium text-[#252525]"
-                      style={d.icon === Phone ? { fontVariantNumeric: "tabular-nums" } : undefined}
-                    >
-                      {d.value}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </motion.div>
-
-          {/* Right: Enquiry form */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.55, delay: 0.15, ease: EASE }}
-            className="glass-card rounded-2xl p-7 md:p-9"
-          >
-            {sent ? (
-              /* Success state */
-              <div className="flex min-h-80 flex-col items-center justify-center text-center gap-4">
-                <span
-                  className="grid size-16 place-items-center rounded-2xl"
-                  style={{ background: "rgba(24,56,44,0.08)", border: "1px solid rgba(24,56,44,0.12)" }}
-                >
-                  <CheckCircle2 className="size-8 text-[#18382C]" />
-                </span>
-                <h3 className="font-display text-2xl font-semibold tracking-[-0.02em] text-[#252525]">
-                  Enquiry Received.
-                </h3>
-                <p className="max-w-xs text-sm text-[#5A6B62]">
-                  Our team will respond within one working day.
-                </p>
-                <button
-                  onClick={() => setSent(false)}
-                  className={cn(
-                    "mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-[#18382C]",
-                    "underline underline-offset-4 decoration-[#C19B50]/50",
-                    "hover:decoration-[#C19B50] transition-[text-decoration-color] duration-150",
-                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C19B50] focus-visible:ring-offset-2 rounded"
-                  )}
-                >
-                  Send another enquiry
-                </button>
-              </div>
-            ) : (
-              <form
-                className="space-y-5"
-                onSubmit={(e) => { e.preventDefault(); setSent(true); }}
-              >
-                {/* Form header */}
+              <div className="flex items-start justify-between mb-4">
                 <div>
-                  <p className="font-mono text-[10.5px] uppercase tracking-[0.24em] text-[#6B5020]">
-                    Send an Enquiry
+                  <p className="font-mono text-[9px] uppercase tracking-[0.26em] mb-1"
+                    style={{ color: "rgba(200,150,30,0.65)" }}
+                  >
+                    Sheikh Khalil &amp; Sons
                   </p>
-                  <div
-                    className="mt-3 h-px w-16 rounded-full"
-                    style={{ background: "linear-gradient(90deg, #C19B50, transparent)" }}
-                  />
+                  <p className="font-display font-bold text-[#F0EAD8]" style={{ fontSize: "1.5rem" }}>SKS</p>
                 </div>
+                <span className="stamp text-[#C8961E]" style={{ borderColor: "rgba(200,150,30,0.4)" }}>
+                  Est. 1998
+                </span>
+              </div>
+              <div className="h-px mb-4" style={{ background: "rgba(200,150,30,0.15)" }} />
+              <p className="leading-relaxed" style={{ fontSize: "13px", color: "rgba(240,234,216,0.65)" }}>
+                Agricultural Commodity Trading since 1998 — oilseed meals and
+                vegetable oils for Pakistan&apos;s poultry and edible oil industries.
+              </p>
+            </div>
 
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <div className="space-y-1.5">
-                    <Label htmlFor="name" className="text-[12px] font-medium text-[#5A6B62]">Name</Label>
-                    <Input
-                      id="name"
-                      placeholder="Your name"
-                      required
-                      className="rounded-lg border-[#D8DDD7] bg-white/70 text-[13px] focus-visible:ring-[#C19B50] focus-visible:ring-offset-0"
-                    />
-                  </div>
-                  <div className="space-y-1.5">
-                    <Label htmlFor="company" className="text-[12px] font-medium text-[#5A6B62]">Company</Label>
-                    <Input
-                      id="company"
-                      placeholder="Your company"
-                      className="rounded-lg border-[#D8DDD7] bg-white/70 text-[13px] focus-visible:ring-[#C19B50] focus-visible:ring-offset-0"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <div className="space-y-1.5">
-                    <Label htmlFor="email" className="text-[12px] font-medium text-[#5A6B62]">Email</Label>
-                    <Input
-                      id="email"
-                      type="email"
-                      placeholder="your@email.com"
-                      required
-                      className="rounded-lg border-[#D8DDD7] bg-white/70 text-[13px] focus-visible:ring-[#C19B50] focus-visible:ring-offset-0"
-                    />
-                  </div>
-                  <div className="space-y-1.5">
-                    <Label htmlFor="phone" className="text-[12px] font-medium text-[#5A6B62]">Phone</Label>
-                    <Input
-                      id="phone"
-                      type="tel"
-                      placeholder="+92 300 0000000"
-                      className="rounded-lg border-[#D8DDD7] bg-white/70 text-[13px] focus-visible:ring-[#C19B50] focus-visible:ring-offset-0"
-                      style={{ fontVariantNumeric: "tabular-nums" }}
-                    />
-                  </div>
-                </div>
-
-                <div className="space-y-1.5">
-                  <Label htmlFor="message" className="text-[12px] font-medium text-[#5A6B62]">Message</Label>
-                  <Textarea
-                    id="message"
-                    rows={4}
-                    placeholder="Tell us about your requirements…"
-                    className="rounded-lg border-[#D8DDD7] bg-white/70 text-[13px] focus-visible:ring-[#C19B50] focus-visible:ring-offset-0"
-                  />
-                </div>
-
-                {/* Submit — active:scale press, GPU-only transition */}
-                <button
-                  type="submit"
-                  className={cn(
-                    "group flex w-full items-center justify-center gap-2",
-                    "rounded-xl py-3.5 text-[13.5px] font-semibold text-[#1A1A1A]",
-                    "transition-[transform,opacity] duration-[300ms]",
-                    "hover:opacity-90 active:scale-[0.98]",
-                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C19B50] focus-visible:ring-offset-2"
-                  )}
-                  style={{
-                    background: "linear-gradient(135deg, #C19B50 0%, #A8832A 100%)",
-                    boxShadow: "0 2px 10px rgba(193,155,80,0.28)",
-                  }}
+            {/* Contact rows — spec-row style */}
+            <div className="rounded-sm overflow-hidden" style={{ border: "1px solid #D4CEBC" }}>
+              <div className="flex items-start gap-4 p-5 bg-[#FBF8F1]" style={{ borderBottom: "1px solid #D4CEBC" }}>
+                <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-sm"
+                  style={{ background: "rgba(200,150,30,0.1)", border: "1px solid rgba(200,150,30,0.2)" }}
                 >
-                  Send Enquiry
-                  <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
-                </button>
-              </form>
-            )}
-          </motion.div>
+                  <MapPin className="w-4 h-4 text-[#C8961E]" />
+                </div>
+                <div>
+                  <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#C8961E] mb-1">Office</p>
+                  <p className="text-[#151C14] leading-relaxed" style={{ fontSize: "13px" }}>
+                    3-Rehman Commercial Centre,<br />
+                    Near Grain Market, Vehari Road,<br />
+                    Multan, Pakistan
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-start gap-4 p-5 bg-[#F5F0E4]">
+                <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-sm"
+                  style={{ background: "rgba(200,150,30,0.1)", border: "1px solid rgba(200,150,30,0.2)" }}
+                >
+                  <Phone className="w-4 h-4 text-[#C8961E]" />
+                </div>
+                <div>
+                  <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#C8961E] mb-1">Telephone</p>
+                  <div className="flex flex-col gap-0.5" style={{ fontVariantNumeric: "tabular-nums" }}>
+                    {["061 6525951", "0614230231", "0300 8638822"].map(n => (
+                      <a key={n} href={`tel:${n.replace(/\s/g, "")}`}
+                        className="text-[#151C14] hover:text-[#C8961E] transition-colors duration-150"
+                        style={{ fontSize: "13px" }}
+                      >
+                        {n}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </Up>
+
+          {/* Right — form */}
+          <Up delay={0.18}>
+            <div className="rounded-sm overflow-hidden" style={{ border: "1px solid #D4CEBC" }}>
+              {/* Form header */}
+              <div className="px-6 py-4 bg-[#1a2512]" style={{ borderBottom: "1px solid rgba(200,150,30,0.2)" }}>
+                <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#C8961E]">
+                  Send an Enquiry
+                </p>
+              </div>
+
+              <div className="bg-[#FBF8F1] p-6">
+                {sent ? (
+                  <div className="flex flex-col items-center justify-center py-12 gap-4 text-center">
+                    <div className="flex h-14 w-14 items-center justify-center rounded-sm"
+                      style={{ background: "rgba(200,150,30,0.1)", border: "1px solid rgba(200,150,30,0.3)" }}
+                    >
+                      <CheckCircle2 className="size-7 text-[#C8961E]" />
+                    </div>
+                    <h3 className="font-display font-bold text-[#151C14]" style={{ fontSize: "1.3rem" }}>
+                      Enquiry Received
+                    </h3>
+                    <p className="text-[#5F6657] max-w-xs" style={{ fontSize: "13.5px" }}>
+                      Our team will respond within one working day.
+                    </p>
+                    <button
+                      onClick={() => setSent(false)}
+                      className="mt-1 font-mono text-[11px] uppercase tracking-[0.16em] text-[#C8961E] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8961E] rounded-sm"
+                    >
+                      Send another
+                    </button>
+                  </div>
+                ) : (
+                  <form className="space-y-4" onSubmit={e => { e.preventDefault(); setSent(true); }}>
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      <div className="space-y-1.5">
+                        <Label htmlFor="name" className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#5F6657]">Name *</Label>
+                        <Input id="name" placeholder="Your name" required
+                          className="rounded-sm border-[#D4CEBC] bg-white text-[13.5px] h-10 focus-visible:ring-[#C8961E] focus-visible:ring-offset-0"
+                        />
+                      </div>
+                      <div className="space-y-1.5">
+                        <Label htmlFor="company" className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#5F6657]">Company</Label>
+                        <Input id="company" placeholder="Company name"
+                          className="rounded-sm border-[#D4CEBC] bg-white text-[13.5px] h-10 focus-visible:ring-[#C8961E] focus-visible:ring-offset-0"
+                        />
+                      </div>
+                    </div>
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      <div className="space-y-1.5">
+                        <Label htmlFor="email" className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#5F6657]">Email *</Label>
+                        <Input id="email" type="email" placeholder="your@email.com" required
+                          className="rounded-sm border-[#D4CEBC] bg-white text-[13.5px] h-10 focus-visible:ring-[#C8961E] focus-visible:ring-offset-0"
+                        />
+                      </div>
+                      <div className="space-y-1.5">
+                        <Label htmlFor="phone" className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#5F6657]">Phone</Label>
+                        <Input id="phone" type="tel" placeholder="+92 300 0000000"
+                          className="rounded-sm border-[#D4CEBC] bg-white text-[13.5px] h-10 focus-visible:ring-[#C8961E] focus-visible:ring-offset-0"
+                          style={{ fontVariantNumeric: "tabular-nums" }}
+                        />
+                      </div>
+                    </div>
+                    <div className="space-y-1.5">
+                      <Label htmlFor="message" className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#5F6657]">Message</Label>
+                      <Textarea id="message" rows={4} placeholder="Describe your requirements…"
+                        className="rounded-sm border-[#D4CEBC] bg-white text-[13.5px] focus-visible:ring-[#C8961E] focus-visible:ring-offset-0 resize-none"
+                      />
+                    </div>
+                    <button
+                      type="submit"
+                      className={cn(
+                        "flex w-full items-center justify-center gap-2 rounded-sm py-3.5",
+                        "bg-[#C8961E] text-[#151C14] text-[13.5px] font-semibold",
+                        "transition-[transform,opacity] duration-200",
+                        "hover:-translate-y-px hover:opacity-90 active:scale-[0.98]",
+                        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8961E] focus-visible:ring-offset-2"
+                      )}
+                    >
+                      Send Enquiry
+                      <ArrowRight className="size-4" />
+                    </button>
+                  </form>
+                )}
+              </div>
+            </div>
+          </Up>
         </div>
       </div>
     </section>

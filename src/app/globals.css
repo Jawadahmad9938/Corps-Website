@@ -2,14 +2,16 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+/* Fonts loaded via next/font in layout.tsx — no @import needed here */
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter);
-  --font-mono: var(--font-plex-mono);
-  --font-heading: var(--font-playfair);
+  --font-sans:    var(--font-ibm-sans);
+  --font-mono:    var(--font-plex-mono);
+  --font-display: var(--font-playfair);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -39,11 +41,6 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  /* SKS brand tokens */
-  --color-forest:    var(--forest);
-  --color-gold:      var(--gold);
-  --color-ivory:     var(--ivory);
-  --color-charcoal:  var(--charcoal);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -54,55 +51,59 @@
 }
 
 /*
-  SKS Brand Palette — "field & ledger"
-  Forest Green #18382C · Antique Gold #C19B50 · Warm Ivory #F7F5EF · Charcoal Black #252525
-  WCAG AA on all text pairs.
+  SKS Trade-Document Palette
+  --ink     #151C14  deep soil — primary text
+  --field   #24382A  dark sections
+  --meal    #F0EAD8  main bg — soybean-meal parchment
+  --paper   #FBF8F1  cards / elevated surfaces
+  --canola  #C8961E  primary CTA + gold accents (deeper, less hotel-y)
+  --muted   #5F6657  secondary text
+  --rule    #D4CEBC  dividers / borders
 */
 :root {
-  --forest:   #18382C;
-  --gold:     #C19B50;
-  --ivory:    #F7F5EF;
-  --charcoal: #252525;
+  --ink:    #151C14;
+  --field:  #24382A;
+  --meal:   #F0EAD8;
+  --paper:  #FBF8F1;
+  --canola: #C8961E;
+  --muted:  #5F6657;
+  --rule:   #D4CEBC;
 
-  --background: var(--ivory);
-  --foreground: var(--charcoal);
-
-  --card:               rgba(255,255,255,0.80);
-  --card-foreground:    var(--charcoal);
-  --popover:            #ffffff;
-  --popover-foreground: var(--charcoal);
-
-  --primary:            var(--forest);
-  --primary-foreground: var(--ivory);
-  --secondary:          #EEF2ED;
-  --secondary-foreground: var(--forest);
-
-  --muted:            #EEF2ED;
-  --muted-foreground: #5A6B62;
-
-  --accent:            #E8DFC8;
-  --accent-foreground: #6B5020;
-
+  /* shadcn compat */
+  --background: #F0EAD8;
+  --foreground: #151C14;
+  --card: #FBF8F1;
+  --card-foreground: #151C14;
+  --popover: #FBF8F1;
+  --popover-foreground: #151C14;
+  --primary: #24382A;
+  --primary-foreground: #F0EAD8;
+  --secondary: #E8E2D0;
+  --secondary-foreground: #24382A;
+  --muted: #E8E2D0;
+  --muted-foreground: #5F6657;
+  --accent: #E8E2D0;
+  --accent-foreground: #5A3A0A;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: #D8DDD7;
-  --input:  #D8DDD7;
-  --ring:   var(--gold);
+  --border: #D4CEBC;
+  --input:  #D4CEBC;
+  --ring:   #C8961E;
+  --radius: 0.375rem;
 
-  --chart-1: var(--forest);
-  --chart-2: var(--gold);
+  --chart-1: #24382A;
+  --chart-2: #C8961E;
   --chart-3: #4E8A5A;
   --chart-4: #C4A44A;
   --chart-5: #2C4A3A;
 
-  --radius: 0.5rem;
-  --sidebar: #F0F4EF;
-  --sidebar-foreground: var(--charcoal);
-  --sidebar-primary: var(--forest);
-  --sidebar-primary-foreground: var(--ivory);
-  --sidebar-accent: #E8DFC8;
-  --sidebar-accent-foreground: var(--forest);
-  --sidebar-border: #D8DDD7;
-  --sidebar-ring: var(--gold);
+  --sidebar: #E8E2D0;
+  --sidebar-foreground: #151C14;
+  --sidebar-primary: #24382A;
+  --sidebar-primary-foreground: #F0EAD8;
+  --sidebar-accent: #E8E2D0;
+  --sidebar-accent-foreground: #24382A;
+  --sidebar-border: #D4CEBC;
+  --sidebar-ring: #C8961E;
 }
 
 @layer base {
@@ -111,118 +112,118 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-family: var(--font-ibm-sans), 'IBM Plex Sans', system-ui, sans-serif;
     font-feature-settings: "ss01" on, "cv11" on;
+    font-size: 16px;
+    line-height: 1.6;
   }
   html {
-    @apply font-sans;
     scroll-behavior: smooth;
   }
-
-  /* Brand selection highlight */
   ::selection {
-    background-color: rgba(193, 155, 80, 0.20);
+    background-color: rgba(200, 150, 30, 0.22);
     color: inherit;
   }
-  ::-moz-selection {
-    background-color: rgba(193, 155, 80, 0.20);
-    color: inherit;
-  }
-
-  /* Tabular numbers everywhere numbers appear */
-  .tabular {
-    font-variant-numeric: tabular-nums;
-    font-feature-settings: "tnum" on;
+  /* Prevent iOS font size boost */
+  input, textarea, select {
+    font-size: max(16px, 1em);
   }
 }
 
 @layer utilities {
-  /* Film grain overlay — z-index 55 keeps it below mobile drawer (z-70) */
+  /* Trade-document display font */
+  .font-display {
+    font-family: var(--font-playfair), 'Playfair Display', Georgia, serif;
+    font-optical-sizing: auto;
+  }
+  /* Mono data/labels */
+  .font-mono {
+    font-family: var(--font-plex-mono), 'IBM Plex Mono', 'Courier New', monospace;
+  }
+  /* Body text */
+  .font-body {
+    font-family: var(--font-ibm-sans), 'IBM Plex Sans', system-ui, sans-serif;
+  }
+
+  /* Trade tag — lot stencil feel */
+  .trade-tag {
+    font-family: var(--font-plex-mono), 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--canola);
+    font-weight: 500;
+  }
+
+  /* Section rule — gold fade */
+  .rule-canola {
+    background: linear-gradient(90deg, #C8961E 0%, rgba(200,150,30,0.4) 60%, transparent 100%);
+    height: 1.5px;
+    border: none;
+  }
+
+  /* Stamp badge — est. 1998 style */
+  .stamp {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid currentColor;
+    border-radius: 3px;
+    padding: 2px 6px;
+    font-family: var(--font-plex-mono), 'IBM Plex Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  /* Spec row — COA / bill of lading feel */
+  .spec-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    border-bottom: 1px solid rgba(212, 206, 188, 0.6);
+    font-family: var(--font-plex-mono), 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+  }
+  .spec-row:last-child { border-bottom: none; }
+
+  /* Film grain overlay */
   .grain::after {
     content: "";
     position: fixed;
     inset: 0;
     z-index: 55;
     pointer-events: none;
-    opacity: 0.025;
+    opacity: 0.028;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
-  .font-display {
-    font-family: var(--font-playfair), Georgia, serif;
-    font-optical-sizing: auto;
+  /* Tabular numbers */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" on;
   }
 
-  .eyebrow {
-    font-family: var(--font-plex-mono), monospace;
-    font-size: 0.6875rem;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: #6B5020;
-    font-weight: 500;
+  /* Section backgrounds — only 2 backgrounds (parchment + field) */
+  .bg-parchment { background: #F0EAD8; }
+  .bg-field      { background: #24382A; }
+
+  /* Card surface */
+  .surface {
+    background: #FBF8F1;
+    border: 1px solid #D4CEBC;
   }
 
-  .rule-gold {
-    background: linear-gradient(90deg, #C19B50 0%, #C19B50aa 70%, transparent 100%);
-    height: 1.5px;
-  }
+  /* Minimum 44×44px tap target */
+  .hit { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
 
-  /* Glassmorphism card — single tonal shadow, no stacking */
-  .glass-card {
-    background: rgba(255,255,255,0.75);
-    backdrop-filter: blur(16px) saturate(1.4);
-    -webkit-backdrop-filter: blur(16px) saturate(1.4);
-    border: 1px solid rgba(255,255,255,0.65);
-    box-shadow:
-      0 1px 3px rgba(24,56,44,0.07),
-      inset 0 1px 0 rgba(255,255,255,0.9);
-  }
-
-  /* Minimum 44×44px interactive hit area */
-  .hit-target {
-    min-width: 44px;
-    min-height: 44px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  /* Section backgrounds */
-  .bg-section-ivory {
-    background: linear-gradient(160deg, #F7F5EF 0%, #F2EFEA 50%, #EDE9E0 100%);
-  }
-
-  .bg-section-forest {
-    background: linear-gradient(160deg, #1D4030 0%, #18382C 50%, #132E24 100%);
-  }
-
-  .bg-section-mid {
-    background: linear-gradient(160deg, #EEF0EA 0%, #E8EDE5 50%, #E3E8DF 100%);
-  }
-
-  /* Scroll-reveal animation */
-  .scroll-reveal {
+  /* Scroll-reveal */
+  .reveal {
     opacity: 0;
-    transform: translateY(28px);
-    transition: opacity 0.65s cubic-bezier(0.22,1,0.36,1), transform 0.65s cubic-bezier(0.22,1,0.36,1);
+    transform: translateY(24px);
+    transition: opacity 0.6s cubic-bezier(0.22,1,0.36,1), transform 0.6s cubic-bezier(0.22,1,0.36,1);
   }
-  .scroll-reveal.in-view {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  /* 3D card tether */
-  .tethered-3d {
-    transform-style: preserve-3d;
-    perspective: 1200px;
-    transition: transform 0.4s cubic-bezier(0.22,1,0.36,1);
-  }
-
-  /* Gold underline accent */
-  .gold-underline {
-    text-decoration: none;
-    background-image: linear-gradient(0deg, #C19B50 0%, #C19B50 100%);
-    background-size: 100% 2px;
-    background-repeat: no-repeat;
-    background-position: 0 95%;
-  }
+  .reveal.in-view { opacity: 1; transform: none; }
 }

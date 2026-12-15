@@ -1,40 +1,50 @@
 const items = [
-  "Oilseed Meals",
-  "Vegetable Oils",
-  "Poultry Feed Industry",
-  "Edible Oil Refineries",
-  "Established 1998",
-  "Multan, Pakistan",
-  "Global Oilseed Procurement",
-  "Nationwide Trading Network",
-  "Sheikh Khalil & Sons",
+  "Soybean Meal",
+  "Canola Meal",
+  "Rapeseed Meal",
+  "Sunflower Meal",
+  "Soybean Oil",
+  "Canola Oil",
+  "Rapeseed Oil",
+  "Multan · Pakistan",
+  "Est. 1998",
+  "Global Procurement",
+  "Nationwide Distribution",
 ];
 
 export function Ticker() {
   const row = [...items, ...items];
   return (
     <div
-      className="overflow-hidden border-y py-3.5"
+      className="overflow-hidden border-y"
       style={{
-        background: "#18382C",
-        borderColor: "rgba(193,155,80,0.25)",
+        background: "#1a2512",
+        borderColor: "rgba(200,150,30,0.2)",
+        paddingBlock: "10px",
       }}
     >
-      <div className="flex w-max animate-[marquee_38s_linear_infinite] gap-0">
+      <div className="flex w-max animate-[ticker_45s_linear_infinite] gap-0">
         {row.map((item, i) => (
           <span
             key={`${item}-${i}`}
-            className="flex items-center gap-3 whitespace-nowrap px-6 font-mono text-[11px] uppercase tracking-[0.2em] text-[rgba(168,196,180,0.75)]"
+            className="flex items-center gap-3 whitespace-nowrap px-6 font-mono uppercase"
+            style={{ fontSize: "11px", letterSpacing: "0.16em", color: "rgba(200,150,30,0.8)" }}
           >
-            <span className="size-1 rounded-full bg-[#C19B50]" />
+            <span
+              className="inline-block w-[5px] h-[5px] rounded-full flex-shrink-0"
+              style={{ background: "rgba(200,150,30,0.5)" }}
+            />
             {item}
           </span>
         ))}
       </div>
       <style>{`
-        @keyframes marquee {
+        @keyframes ticker {
           from { transform: translateX(0); }
-          to { transform: translateX(-50%); }
+          to   { transform: translateX(-50%); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .animate-\\[ticker_45s_linear_infinite\\] { animation: none; }
         }
       `}</style>
     </div>

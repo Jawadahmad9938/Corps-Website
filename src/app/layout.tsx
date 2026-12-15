@@ -1,24 +1,27 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Inter, IBM_Plex_Mono } from "next/font/google";
+import { Playfair_Display, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/site/navbar";
 import { Footer } from "@/components/site/footer";
+import { FloatingPhone } from "@/components/site/floating-phone";
 
-/* Display / headings — Playfair Display: editorial serif */
+/* Display headings — Playfair Display */
 const playfair = Playfair_Display({
   variable: "--font-playfair",
   subsets: ["latin"],
+  weight: ["700", "800"],
   display: "swap",
 });
 
-/* Body / UI text — Inter: clean, legible, corporate */
-const inter = Inter({
-  variable: "--font-inter",
+/* Body text — IBM Plex Sans */
+const plexSans = IBM_Plex_Sans({
+  variable: "--font-ibm-sans",
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
-/* Eyebrows / specs — IBM Plex Mono */
+/* Data / labels — IBM Plex Mono */
 const plexMono = IBM_Plex_Mono({
   variable: "--font-plex-mono",
   weight: ["400", "500"],
@@ -39,20 +42,18 @@ export const metadata: Metadata = {
   },
 };
 
-type LayoutProps<T extends string> = {
-  children: React.ReactNode;
-};
-
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="en"
-      className={`${playfair.variable} ${inter.variable} ${plexMono.variable} h-full antialiased`}
+      className={`${playfair.variable} ${plexSans.variable} ${plexMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col grain">
+      <body className="min-h-full flex flex-col grain bg-parchment">
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
+        {/* Floating phone CTA — fixed bottom-right */}
+        <FloatingPhone />
       </body>
     </html>
   );
