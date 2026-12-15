@@ -22,6 +22,8 @@ const PILLARS = [
   },
 ];
 
+const TAGS = ["Oilseed Meals", "Vegetable Oils", "Nationwide Network", "Since 1998", "Multan, Pakistan"];
+
 function Up({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string }) {
   return (
     <motion.div
@@ -40,23 +42,31 @@ export function Quality() {
   return (
     <section
       id="quality"
-      className="bg-field py-20 md:py-28"
+      className="relative overflow-hidden py-20 md:py-28"
+      style={{ background: "linear-gradient(135deg, #1e3828 0%, #243b2d 50%, #1a3222 100%)" }}
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
+      {/* Radial glow — bottom-left */}
+      <div
+        className="pointer-events-none absolute -bottom-32 -left-32 w-[480px] h-[480px] rounded-full opacity-15"
+        style={{ background: "radial-gradient(circle, rgba(100,180,120,0.14) 0%, transparent 70%)" }}
+      />
 
-        {/* Header row */}
+      <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
+
+        {/* Header */}
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-14">
           <div>
             <Up delay={0.05}>
               <div className="flex items-center gap-3 mb-4">
                 <div className="h-px w-8 bg-[#C8961E]" />
-                <span className="font-mono text-[10px] uppercase tracking-[0.26em] text-[#C8961E]">
+                <span className="font-mono uppercase" style={{ fontSize: "10px", letterSpacing: "0.26em", color: "#C8961E" }}>
                   Why SKS
                 </span>
               </div>
             </Up>
             <Up delay={0.12}>
-              <h2 className="font-display font-bold tracking-[-0.02em] text-[#F0EAD8] leading-[1.08]"
+              <h2
+                className="font-display font-bold tracking-[-0.02em] text-white leading-[1.08]"
                 style={{ fontSize: "clamp(1.75rem, 4vw, 2.8rem)" }}
               >
                 Quality.{" "}
@@ -66,28 +76,52 @@ export function Quality() {
             </Up>
           </div>
           <Up delay={0.18} className="max-w-[46ch]">
-            <p className="text-[rgba(240,234,216,0.65)] leading-relaxed" style={{ fontSize: "clamp(13.5px, 1.8vw, 15px)" }}>
+            <p className="leading-relaxed" style={{ fontSize: "clamp(13.5px, 1.8vw, 15px)", color: "rgba(255,255,255,0.58)" }}>
               Over 25 years in agricultural commodity trading, SKS has built
               its reputation on consistent product quality and reliable supply.
             </p>
           </Up>
         </div>
 
-        {/* 3 pillars — full-width ruled rows on mobile, 3-col on lg */}
-        <div className="grid md:grid-cols-3 gap-px" style={{ background: "rgba(200,150,30,0.12)" }}>
+        {/* 3 glassmorphism pillar cards */}
+        <div className="grid md:grid-cols-3 gap-4 md:gap-5">
           {PILLARS.map((p, i) => (
-            <Up key={p.num} delay={0.12 + i * 0.08}>
-              <div className="bg-[#24382A] p-7 md:p-8 h-full">
-                <div className="font-mono font-semibold mb-5" style={{ fontSize: "10px", letterSpacing: "0.14em", color: "rgba(200,150,30,0.5)" }}>
-                  {p.num}
+            <Up key={p.num} delay={0.12 + i * 0.09}>
+              <div
+                className="rounded-xl p-7 h-full flex flex-col"
+                style={{
+                  background: "rgba(255,255,255,0.06)",
+                  backdropFilter: "blur(20px) saturate(1.4)",
+                  WebkitBackdropFilter: "blur(20px) saturate(1.4)",
+                  border: "1px solid rgba(255,255,255,0.1)",
+                  boxShadow: "0 8px 32px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.08)",
+                }}
+              >
+                {/* Number + rule */}
+                <div className="flex items-center gap-3 mb-5">
+                  <span
+                    className="font-mono font-bold"
+                    style={{
+                      fontSize: "11px",
+                      letterSpacing: "0.14em",
+                      color: "rgba(200,150,30,0.7)",
+                    }}
+                  >
+                    {p.num}
+                  </span>
+                  <div className="flex-1 h-px" style={{ background: "rgba(200,150,30,0.25)" }} />
                 </div>
-                <div className="h-px w-10 mb-5" style={{ background: "rgba(200,150,30,0.4)" }} />
-                <h3 className="font-display font-bold text-[#F0EAD8] leading-snug mb-3"
+
+                <h3
+                  className="font-display font-bold text-white leading-snug mb-3"
                   style={{ fontSize: "1.15rem" }}
                 >
                   {p.title}
                 </h3>
-                <p className="leading-[1.75] text-[rgba(240,234,216,0.62)]" style={{ fontSize: "13.5px" }}>
+                <p
+                  className="leading-[1.75] mt-auto"
+                  style={{ fontSize: "13.5px", color: "rgba(255,255,255,0.6)" }}
+                >
                   {p.text}
                 </p>
               </div>
@@ -95,17 +129,19 @@ export function Quality() {
           ))}
         </div>
 
-        {/* Key attributes — inline chips, not cards */}
+        {/* Attribute chips */}
         <Up delay={0.1}>
           <div className="mt-8 flex flex-wrap gap-2">
-            {["Oilseed Meals", "Vegetable Oils", "Nationwide Network", "Since 1998", "Multan, Pakistan"].map(tag => (
+            {TAGS.map((tag) => (
               <span
                 key={tag}
-                className="font-mono text-[10px] uppercase tracking-[0.14em] rounded-sm px-3 py-1.5"
+                className="font-mono uppercase rounded-full px-3.5 py-1.5"
                 style={{
-                  color: "rgba(200,150,30,0.8)",
-                  border: "1px solid rgba(200,150,30,0.2)",
-                  background: "rgba(200,150,30,0.06)",
+                  fontSize: "10px",
+                  letterSpacing: "0.14em",
+                  color: "rgba(200,150,30,0.85)",
+                  border: "1px solid rgba(200,150,30,0.22)",
+                  background: "rgba(200,150,30,0.07)",
                 }}
               >
                 {tag}
